@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>For My Cutest Partner ❤️</title>
+  <title>For My Cutest Partner</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
@@ -26,14 +26,13 @@
       position: relative;
     }
 
-    /* Background Photo + Soft Overlay */
     .bg-photo {
       position: fixed;
       inset: 0;
       background-image: url('IMG-20260912-WA0017.jpg');
       background-size: cover;
       background-position: center;
-      filter: blur(4px) brightness(0.56) saturate(1.12);
+      filter: blur(4px) brightness(0.55) saturate(1.12);
       transform: scale(1.05);
       z-index: 1;
     }
@@ -41,12 +40,11 @@
     .bg-overlay {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at center, rgba(255, 182, 150, 0.14), rgba(18, 11, 9, 0.62));
+      background: radial-gradient(circle at center, rgba(255, 182, 150, 0.14), rgba(18, 11, 9, 0.64));
       z-index: 2;
       pointer-events: none;
     }
 
-    /* Top Controls */
     .top-bar {
       position: fixed;
       top: 14px;
@@ -78,16 +76,15 @@
       transform: scale(1.04);
     }
 
-    /* Main Card */
     .card {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: rgba(255, 251, 248, 0.95);
       backdrop-filter: blur(14px);
       border-radius: 30px;
-      padding: 26px 24px 30px;
+      padding: 24px 22px 28px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
       border: 1px solid rgba(255, 255, 255, 0.75);
       text-align: center;
@@ -109,7 +106,7 @@
       display: flex;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       flex-wrap: wrap;
     }
 
@@ -132,60 +129,79 @@
       text-transform: uppercase;
       letter-spacing: 0.9px;
       color: #b5445a;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    /* Big Animated Teddy Bear */
-    .teddy-stage {
-      width: 185px;
-      height: 175px;
-      margin: 0 auto 12px;
+    /* Big Bear Stage */
+    .bear-stage {
+      width: 240px;
+      height: 185px;
+      margin: 0 auto 10px;
       display: flex;
       justify-content: center;
       align-items: center;
-      position: relative;
     }
 
-    .teddy-svg {
-      width: 180px;
-      height: 170px;
+    .bear-svg {
+      width: 235px;
+      height: 180px;
       overflow: visible;
-      filter: drop-shadow(0 10px 14px rgba(74, 38, 25, 0.2));
+      filter: drop-shadow(0 10px 14px rgba(74, 38, 25, 0.22));
     }
 
-    .teddy-body-group {
-      transform-origin: 100px 125px;
-      animation: teddyBreathe 2.4s ease-in-out infinite;
+    .anim-chill {
+      transform-origin: 120px 120px;
+      animation: chillBounce 2.2s ease-in-out infinite;
     }
 
-    @keyframes teddyBreathe {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-5px) scale(1.02); }
+    .anim-fight-left {
+      transform-origin: 70px 115px;
+      animation: jabLeft 0.9s ease-in-out infinite;
     }
 
-    .left-arm {
-      transform-origin: 62px 102px;
-      animation: waveLeft 1.5s ease-in-out infinite;
+    .anim-fight-right {
+      transform-origin: 170px 115px;
+      animation: jabRight 0.9s ease-in-out infinite;
     }
 
-    .right-arm {
-      transform-origin: 138px 102px;
-      animation: waveRight 1.5s ease-in-out infinite;
+    .anim-hug {
+      transform-origin: 120px 115px;
+      animation: hugSqueeze 1.4s ease-in-out infinite;
     }
 
-    @keyframes waveLeft {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-22deg); }
+    .anim-kiss {
+      transform-origin: 120px 110px;
+      animation: kissFloat 1.6s ease-in-out infinite;
     }
 
-    @keyframes waveRight {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(22deg); }
+    @keyframes chillBounce {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes jabLeft {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(12px) rotate(-10deg); }
+    }
+
+    @keyframes jabRight {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      50% { transform: translateX(-12px) rotate(10deg); }
+    }
+
+    @keyframes hugSqueeze {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    @keyframes kissFloat {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-7px) scale(1.04); }
     }
 
     h1 {
       font-family: 'Fredoka', sans-serif;
-      font-size: 24px;
+      font-size: 23px;
       color: #291916;
       margin-bottom: 10px;
       line-height: 1.25;
@@ -195,7 +211,7 @@
       font-size: 15px;
       line-height: 1.65;
       color: #4b3935;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       font-weight: 500;
     }
 
@@ -203,8 +219,8 @@
       background: #fff2f4;
       border: 2px dashed #e54b67;
       border-radius: 18px;
-      padding: 13px 14px;
-      margin-bottom: 20px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
       font-size: 14px;
       font-weight: 700;
       color: #a92d46;
@@ -223,7 +239,7 @@
     button {
       border: none;
       border-radius: 999px;
-      padding: 12px 24px;
+      padding: 12px 22px;
       font-size: 14.5px;
       font-weight: 700;
       cursor: pointer;
@@ -284,191 +300,321 @@
 
   <div class="top-bar">
     <button class="pill-btn" id="slideCounter">Slide 1 / 12</button>
-    <button class="pill-btn" id="musicBtn" onclick="toggleMusic()">🎵 Soft Music: Off</button>
+    <button class="pill-btn" id="musicBtn" onclick="toggleMusic()">Soft Music: Off</button>
   </div>
 
   <div class="card" id="card">
     <div class="progress-wrap" id="progressWrap"></div>
-    <div class="slide-tag" id="slideTag">CHILLING &amp; Masti</div>
+    <div class="slide-tag" id="slideTag">Slide 1 • Chill Mode</div>
 
-    <!-- Big Animated Teddy Bear -->
-    <div class="teddy-stage">
-      <svg class="teddy-svg" viewBox="0 0 200 185" aria-hidden="true">
-        <g class="teddy-body-group">
-          <!-- Ears -->
-          <circle cx="56" cy="48" r="24" fill="#9c6343" />
-          <circle cx="56" cy="48" r="14" fill="#d9a182" />
-          <circle cx="144" cy="48" r="24" fill="#9c6343" />
-          <circle cx="144" cy="48" r="14" fill="#d9a182" />
-
-          <!-- Legs -->
-          <ellipse cx="72" cy="154" rx="22" ry="15" fill="#8d5638" />
-          <ellipse cx="72" cy="154" rx="12" ry="8" fill="#d9a182" />
-          <ellipse cx="128" cy="154" rx="22" ry="15" fill="#8d5638" />
-          <ellipse cx="128" cy="154" rx="12" ry="8" fill="#d9a182" />
-
-          <!-- Torso -->
-          <ellipse cx="100" cy="122" rx="42" ry="36" fill="#9c6343" />
-          <ellipse cx="100" cy="124" rx="26" ry="23" fill="#e6b79c" />
-
-          <!-- Holding Prop (Heart / Chocolate / Promise) -->
-          <path id="teddyProp" d="M100 135 C86 125, 81 112, 91 105 C96 102, 100 107, 100 109 C100 107, 104 102, 109 105 C119 112, 114 125, 100 135 Z" fill="#e54b67" />
-
-          <!-- Left & Right Arms -->
-          <g class="left-arm">
-            <ellipse cx="55" cy="112" rx="13" ry="23" transform="rotate(24 55 112)" fill="#9c6343" />
-            <circle cx="48" cy="128" r="11" fill="#d9a182" />
-          </g>
-          <g class="right-arm">
-            <ellipse cx="145" cy="112" rx="13" ry="23" transform="rotate(-24 145 112)" fill="#9c6343" />
-            <circle cx="152" cy="128" r="11" fill="#d9a182" />
-          </g>
-
-          <!-- Head -->
-          <circle cx="100" cy="74" r="41" fill="#a86c4b" />
-
-          <!-- Cheeks -->
-          <circle cx="71" cy="83" r="8" fill="#f39aa8" opacity="0.7" />
-          <circle cx="129" cy="83" r="8" fill="#f39aa8" opacity="0.7" />
-
-          <!-- Eyes -->
-          <circle cx="83" cy="70" r="5.5" fill="#241512" />
-          <circle cx="81" cy="68" r="2" fill="#ffffff" />
-          <circle cx="117" cy="70" r="5.5" fill="#241512" />
-          <circle cx="115" cy="68" r="2" fill="#ffffff" />
-
-          <!-- Snout & Nose -->
-          <ellipse cx="100" cy="82" rx="16" ry="12" fill="#ebd0be" />
-          <ellipse cx="100" cy="78" rx="6.5" ry="4.5" fill="#3a221c" />
-
-          <!-- Mouth (changes slightly by mood) -->
-          <path id="teddyMouth" d="M92 86 Q100 94 108 86" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
-        </g>
-      </svg>
-    </div>
+    <div class="bear-stage" id="bearStage"></div>
 
     <h1 id="title">Hey Cutie, Listen Up!</h1>
-    <p id="message">I know you're a little upset right now, so I brought this big teddy to chill with you for a minute.</p>
+    <p id="message"></p>
     <div id="perkSlot"></div>
 
     <div class="btn-row" id="btnRow"></div>
-    <div class="note-small" id="hintText">Tap the buttons to move through all 12 slides</div>
+    <div class="note-small" id="hintText"></div>
   </div>
 
   <script>
-    // Replace YOUR_PHONE_NUMBER_HERE with your WhatsApp number including country code (e.g. 919876543210)
+    // Replace YOUR_PHONE_NUMBER_HERE with your WhatsApp number including country code (e.g. "919876543210")
     const WHATSAPP_NUMBER = "919302641817";
 
     const slides = [
       {
         tag: "Slide 1 • Chill Mode",
+        bear: "chill",
         title: "Hey Cutie, Stop Frowning For One Min!",
-        text: "Look at this big teddy waving at you. Even when we fight like two kids, you're still my favorite person to chill with.",
+        text: "This big chill bear is just hanging out waiting for your smile. Even when we bicker like two kids, you're still my favorite person.",
         yesText: "Okay, Go On",
-        hasNo: true,
-        mouth: "M92 86 Q100 94 108 86"
+        hasNo: true
       },
       {
-        tag: "Slide 2 • Kiddo Bond",
-        title: "Our Silly Kiddo Vibe",
-        text: "We act like total babies sometimes—random jokes, playful fights, and zero filter. Nobody matches my wavelength the way you do.",
-        yesText: "True That, Next",
-        hasNo: true,
-        mouth: "M91 85 Q100 95 109 85"
+        tag: "Slide 2 • Kiddo Fight Mode",
+        bear: "fight",
+        title: "Us Fighting Like Two Tiny Bears",
+        text: "Look at these two goofy bears boxing with pillows—that's literally us when we get silly and dramatic over nothing.",
+        yesText: "Haha True, Next",
+        hasNo: true
       },
       {
         tag: "Slide 3 • Real Talk",
+        bear: "sorry",
         title: "I Know Why You Got Scared",
         text: "After what happened with your friend, your fear and stress made complete sense. I should have held you close and calmed you down instead of arguing.",
         yesText: "Keep Going",
-        hasNo: false,
-        mouth: "M93 89 Q100 84 107 89"
+        hasNo: false
       },
       {
         tag: "Slide 4 • Honest Regret",
+        bear: "sorry",
         title: "I'm Truly Sorry For Losing Control",
         text: "Raising my hand in anger was a huge mistake and I felt terrible the very second it happened. You have done so much for me—you deserved patience, never hurt.",
         yesText: "I'm Listening",
-        hasNo: false,
-        mouth: "M93 90 Q100 84 107 90"
+        hasNo: false
       },
       {
-        tag: "Slide 5 • Promise",
-        title: "My Promise To You",
+        tag: "Slide 5 • Big Bear Hug",
+        bear: "hug",
+        title: "A Giant Bear Hug For You",
         text: "No matter how heated things ever get, I will never lose my temper like that again. Your respect, safety, and peace always come first.",
-        yesText: "Promise Accepted? Next",
-        hasNo: true,
-        mouth: "M92 86 Q100 93 108 86"
+        yesText: "Hug Felt, Next",
+        hasNo: true
       },
       {
-        tag: "Slide 6 • Bribe Time 🍫",
-        title: "If You Forgive Me, Deal #1:",
-        text: "I will get you your favorite chocolates whenever you want—no excuses, no complaining, full sweet delivery!",
-        perk: "🍫 Perk Unlocked: Unlimited Favorite Chocolates",
+        tag: "Slide 6 • Chocolate Treat",
+        bear: "treat",
+        title: "Deal #1: Unlimited Chocolates",
+        text: "This big bear brought your chocolate stash—whenever you want sweet treats, consider them already on the way.",
+        perk: "Perk Unlocked: Unlimited Favorite Chocolates",
         yesText: "Hmm... Tell Me More",
-        hasNo: true,
-        mouth: "M91 85 Q100 95 109 85"
+        hasNo: true
       },
       {
-        tag: "Slide 7 • Chill Treat 🍦",
-        title: "Deal #2: Ice Cream & Late Night Walk",
-        text: "A chill ice cream or cold coffee date where we just laugh, talk nonsense, and forget all the stress.",
-        perk: "🍦 Perk Unlocked: Ice Cream / Coffee Date Pass",
+        tag: "Slide 7 • Chill Date",
+        bear: "chill",
+        title: "Deal #2: Ice Cream & Late Night Chill",
+        text: "A relaxed ice cream or cold coffee hangout where we just laugh, act like kids, and forget all the stress.",
+        perk: "Perk Unlocked: Ice Cream / Coffee Date Pass",
         yesText: "Sounds Good, Next",
-        hasNo: true,
-        mouth: "M91 85 Q100 95 109 85"
+        hasNo: true
       },
       {
-        tag: "Slide 8 • Food & Chai ☕",
-        title: "Deal #3: Favorite Snacks & Chai",
-        text: "Whatever snack or chai you crave when you're moody, consider it already ordered by your personal delivery guy.",
-        perk: "☕ Perk Unlocked: VIP Moody Snack & Chai Pass",
+        tag: "Slide 8 • Snacks & Chai",
+        bear: "treat",
+        title: "Deal #3: Moody Snacks & Chai",
+        text: "Whatever snack or chai you crave when your mood dips, I've got you covered without a single complaint.",
+        perk: "Perk Unlocked: VIP Moody Snack & Chai Pass",
         yesText: "Okay Next Slide",
-        hasNo: true,
-        mouth: "M92 86 Q100 94 108 86"
+        hasNo: true
       },
       {
-        tag: "Slide 9 • Hugs & Cuddles 🤗",
-        title: "Deal #4: Lifetime Tight Hugs",
-        text: "Whenever you feel low, overthinking, or mad at me, you get a tight bear hug on demand—zero questions asked.",
-        perk: "🤗 Perk Unlocked: Lifetime Bear Hug Subscription",
+        tag: "Slide 9 • Kissy & Love Mode",
+        bear: "kiss",
+        title: "Deal #4: Extra Kisses & Care",
+        text: "This kissy bear is sending extra love your way—because making you smile is my favorite job in the world.",
+        perk: "Perk Unlocked: Daily Kisses & Extra Care",
         yesText: "Almost There...",
-        hasNo: true,
-        mouth: "M91 85 Q100 95 109 85"
+        hasNo: true
       },
       {
         tag: "Slide 10 • No Drama Rule",
-        title: "Deal #5: I Take Full Drama Responsibility",
-        text: "Next time you're upset, I won't argue back—I'll listen, make you laugh, and bring snacks instead.",
-        perk: "🛡️ Perk Unlocked: Zero-Argument Peace Mode",
+        bear: "hug",
+        title: "Deal #5: Zero-Argument Peace Mode",
+        text: "Next time you're upset or scared, I won't argue back—I'll listen, hug you tight, and bring snacks instead.",
+        perk: "Perk Unlocked: Full-Time Peace & Patience",
         yesText: "Next Slide",
-        hasNo: true,
-        mouth: "M92 86 Q100 94 108 86"
+        hasNo: true
       },
       {
         tag: "Slide 11 • Final Check",
+        bear: "kiss",
         title: "So... Are We Good Again?",
-        text: "You've seen the teddy, the sorry, and all the treats. Ready to drop the angry face and smile for me?",
-        yesText: "Yes, I'm Good Now! ❤️",
-        hasNo: true,
-        mouth: "M90 84 Q100 96 110 84"
+        text: "You've seen the fighting bears, the hug bear, the kissy bear, and all the treats. Ready to smile for me?",
+        yesText: "Yes, I'm Good Now!",
+        hasNo: true
       },
       {
         tag: "Slide 12 • Official Make-Up",
+        bear: "hug",
         title: "Yayyy! Send Me That Text!",
-        text: "Tap the green button below to send me a message straight on WhatsApp so we can start fresh right now!",
-        perk: "🎉 Official Peace Activated: Chocolates, Hugs & Good Vibes On The Way!",
-        isFinal: true,
-        mouth: "M90 84 Q100 96 110 84"
+        text: "Tap the green button below to send your message straight to my WhatsApp so we can start fresh right now!",
+        perk: "Official Peace Activated: Chocolates, Hugs & Good Vibes Unlocked!",
+        isFinal: true
       }
     ];
 
+    function getBearSvg(type) {
+      if (type === "fight") {
+        return `
+          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
+            <!-- Left Fighting Bear -->
+            <g class="anim-fight-left">
+              <circle cx="48" cy="48" r="18" fill="#8d5537" />
+              <circle cx="88" cy="48" r="18" fill="#8d5537" />
+              <circle cx="68" cy="70" r="30" fill="#9c6242" />
+              <circle cx="68" cy="118" r="28" fill="#9c6242" />
+              <!-- Angry brows & eyes -->
+              <path d="M52 61 L64 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
+              <path d="M84 61 L72 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
+              <circle cx="58" cy="68" r="4" fill="#241512" />
+              <circle cx="78" cy="68" r="4" fill="#241512" />
+              <ellipse cx="68" cy="78" rx="11" ry="8" fill="#ebd0be" />
+              <circle cx="68" cy="76" r="4" fill="#3a221c" />
+              <path d="M62 84 Q68 80 74 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <!-- Boxing glove arm -->
+              <circle cx="104" cy="106" r="15" fill="#e54b67" stroke="#b52d47" stroke-width="2.5" />
+            </g>
+
+            <!-- Right Fighting Bear -->
+            <g class="anim-fight-right">
+              <circle cx="152" cy="48" r="18" fill="#8d5537" />
+              <circle cx="192" cy="48" r="18" fill="#8d5537" />
+              <circle cx="172" cy="70" r="30" fill="#b37756" />
+              <circle cx="172" cy="118" r="28" fill="#b37756" />
+              <path d="M156 61 L168 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
+              <path d="M188 61 L176 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
+              <circle cx="162" cy="68" r="4" fill="#241512" />
+              <circle cx="182" cy="68" r="4" fill="#241512" />
+              <ellipse cx="172" cy="78" rx="11" ry="8" fill="#f3dad0" />
+              <circle cx="172" cy="76" r="4" fill="#3a221c" />
+              <path d="M166 84 Q172 80 178 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <circle cx="136" cy="106" r="15" fill="#f27c63" stroke="#c4533b" stroke-width="2.5" />
+            </g>
+          </svg>
+        `;
+      }
+
+      if (type === "kiss") {
+        return `
+          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
+            <g class="anim-kiss">
+              <circle cx="84" cy="44" r="22" fill="#9c6242" />
+              <circle cx="156" cy="44" r="22" fill="#9c6242" />
+              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
+              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
+              <ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />
+              <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
+              <!-- Head -->
+              <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
+              <circle cx="92" cy="80" r="8" fill="#ff758f" opacity="0.75" />
+              <circle cx="148" cy="80" r="8" fill="#ff758f" opacity="0.75" />
+              <!-- Happy winking/closed eyes -->
+              <path d="M100 68 Q106 62 112 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />
+              <path d="M128 68 Q134 62 140 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />
+              <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
+              <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
+              <!-- Kissy lips -->
+              <circle cx="120" cy="86" r="4.2" fill="#e54b67" />
+              <!-- Floating hearts -->
+              <path d="M172 48 C164 42, 161 35, 167 31 C170 29, 172 32, 172 33 C172 32, 174 29, 177 31 C183 35, 180 42, 172 48 Z" fill="#e54b67" />
+              <path d="M62 38 C56 34, 54 29, 58 26 C60 25, 62 27, 62 28 C62 27, 64 25, 66 26 C70 29, 68 34, 62 38 Z" fill="#ff758f" />
+            </g>
+          </svg>
+        `;
+      }
+
+      if (type === "hug") {
+        return `
+          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
+            <g class="anim-hug">
+              <circle cx="84" cy="44" r="22" fill="#9c6242" />
+              <circle cx="156" cy="44" r="22" fill="#9c6242" />
+              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
+              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
+              <ellipse cx="120" cy="122" rx="42" ry="35" fill="#9c6242" />
+              <ellipse cx="120" cy="124" rx="25" ry="22" fill="#e6b79c" />
+              <!-- Wide hugging arms -->
+              <ellipse cx="72" cy="112" rx="22" ry="12" transform="rotate(-18 72 112)" fill="#9c6242" />
+              <ellipse cx="168" cy="112" rx="22" ry="12" transform="rotate(18 168 112)" fill="#9c6242" />
+              <circle cx="56" cy="118" r="10" fill="#d9a182" />
+              <circle cx="184" cy="118" r="10" fill="#d9a182" />
+              <!-- Head -->
+              <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
+              <circle cx="92" cy="80" r="8" fill="#f39aa8" opacity="0.7" />
+              <circle cx="148" cy="80" r="8" fill="#f39aa8" opacity="0.7" />
+              <circle cx="106" cy="68" r="5" fill="#241512" />
+              <circle cx="134" cy="68" r="5" fill="#241512" />
+              <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
+              <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
+              <path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
+              <!-- Big heart on chest -->
+              <path d="M120 136 C107 127, 103 115, 112 109 C116 106, 120 111, 120 113 C120 111, 124 106, 128 109 C137 115, 133 127, 120 136 Z" fill="#e54b67" />
+            </g>
+          </svg>
+        `;
+      }
+
+      if (type === "treat") {
+        return `
+          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
+            <g class="anim-chill">
+              <circle cx="84" cy="44" r="22" fill="#9c6242" />
+              <circle cx="156" cy="44" r="22" fill="#9c6242" />
+              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
+              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
+              <ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />
+              <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
+              <!-- Head -->
+              <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
+              <circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
+              <circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
+              <circle cx="106" cy="68" r="5" fill="#241512" />
+              <circle cx="134" cy="68" r="5" fill="#241512" />
+              <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
+              <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
+              <path d="M112 84 Q120 92 128 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
+              <!-- Chocolate bar held in front -->
+              <rect x="98" y="106" width="44" height="32" rx="6" fill="#5c321e" stroke="#3a1d10" stroke-width="2.5" />
+              <line x1="120" y1="106" x2="120" y2="138" stroke="#3a1d10" stroke-width="2" />
+              <line x1="98" y1="122" x2="142" y2="122" stroke="#3a1d10" stroke-width="2" />
+            </g>
+          </svg>
+        `;
+      }
+
+      if (type === "sorry") {
+        return `
+          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
+            <g class="anim-chill">
+              <circle cx="84" cy="46" r="22" fill="#8d5537" />
+              <circle cx="156" cy="46" r="22" fill="#8d5537" />
+              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#7d482c" />
+              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#7d482c" />
+              <ellipse cx="120" cy="122" rx="40" ry="34" fill="#8d5537" />
+              <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
+              <!-- Head -->
+              <circle cx="120" cy="74" r="39" fill="#9c6242" />
+              <!-- Sorry angled brows -->
+              <path d="M98 62 L112 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />
+              <path d="M142 62 L128 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />
+              <circle cx="106" cy="69" r="5" fill="#241512" />
+              <circle cx="134" cy="69" r="5" fill="#241512" />
+              <ellipse cx="120" cy="81" rx="15" ry="11" fill="#ebd0be" />
+              <circle cx="120" cy="77" r="5.5" fill="#3a221c" />
+              <path d="M113 88 Q120 83 127 88" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
+              <!-- Hands together apologizing -->
+              <ellipse cx="109" cy="116" rx="10" ry="14" transform="rotate(-15 109 116)" fill="#d9a182" />
+              <ellipse cx="131" cy="116" rx="10" ry="14" transform="rotate(15 131 116)" fill="#d9a182" />
+            </g>
+          </svg>
+        `;
+      }
+
+      // Default: chill
+      return `
+        <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
+          <g class="anim-chill">
+            <circle cx="84" cy="44" r="22" fill="#9c6242" />
+            <circle cx="156" cy="44" r="22" fill="#9c6242" />
+            <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
+            <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
+            <ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />
+            <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
+            <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
+            <circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
+            <circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
+            <circle cx="106" cy="68" r="5" fill="#241512" />
+            <circle cx="134" cy="68" r="5" fill="#241512" />
+            <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
+            <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
+            <path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
+            <!-- Chill sunglasses -->
+            <rect x="93" y="62" width="22" height="12" rx="4" fill="#241512" />
+            <rect x="125" y="62" width="22" height="12" rx="4" fill="#241512" />
+            <line x1="115" y1="67" x2="125" y2="67" stroke="#241512" stroke-width="3" />
+          </svg>
+        `;
+      }
+    }
+
     const runawayTexts = [
-      "Nope, catch me! 😜",
-      "Too slow! 🏃‍♀️",
+      "Nope, catch me!",
+      "Too slow!",
       "Try again cutie!",
       "Button ran away!",
-      "Just tap Yes! ❤️"
+      "Just tap Yes!"
     ];
 
     let index = 0;
@@ -499,7 +645,7 @@
       const btn = document.getElementById("musicBtn");
       clearInterval(tuneTimer);
       if (musicOn) {
-        btn.textContent = "🎵 Soft Music: On";
+        btn.textContent = "Soft Music: On";
         const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
         let step = 0;
         playTone(notes[0], 0.35);
@@ -508,7 +654,7 @@
           playTone(notes[step % notes.length], 0.35);
         }, 850);
       } else {
-        btn.textContent = "🎵 Soft Music: Off";
+        btn.textContent = "Soft Music: Off";
       }
     }
 
@@ -559,9 +705,9 @@
 
       document.getElementById("slideCounter").textContent = `Slide ${index + 1} / ${slides.length}`;
       document.getElementById("slideTag").textContent = s.tag;
+      document.getElementById("bearStage").innerHTML = getBearSvg(s.bear);
       document.getElementById("title").textContent = s.title;
       document.getElementById("message").textContent = s.text;
-      document.getElementById("teddyMouth").setAttribute("d", s.mouth);
       document.getElementById("perkSlot").innerHTML = s.perk
         ? `<div class="perk-box">${s.perk}</div>`
         : "";
@@ -571,11 +717,11 @@
 
       if (s.isFinal) {
         const waText = encodeURIComponent(
-          "Okay fine, I forgive you! Now bring my chocolates, ice cream, chai, and tight hug! ❤️🍫"
+          "Haan main maan chuki hoon! Ab tumhari saari masti aur treats wapas unlock ho chuki hain!"
         );
         const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
         btnRow.innerHTML = `
-          <a class="btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">Send Message on WhatsApp 💬</a>
+          <a class="btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">Send Message on WhatsApp</a>
           <button class="btn-back" onclick="restart()">Replay</button>
         `;
         hintText.textContent = "Tap the green button to open WhatsApp with your message ready";
@@ -584,7 +730,7 @@
           ? `<button class="btn-back" onclick="prevSlide()">Back</button>`
           : "";
         const noBtn = s.hasNo
-          ? `<button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Not Yet 😤</button>`
+          ? `<button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Not Yet</button>`
           : "";
         btnRow.innerHTML = `
           ${backBtn}
@@ -592,8 +738,8 @@
           ${noBtn}
         `;
         hintText.textContent = s.hasNo
-          ? "Try catching 'Not Yet' if you can 😉"
-          : "Tap 'Next' to continue";
+          ? "Try catching 'Not Yet' if you can"
+          : "Tap the main button to continue";
       }
 
       renderDots();
@@ -621,7 +767,6 @@
       renderSlide();
     }
 
-    // Fallback in case photo file has different casing in repo
     const bgEl = document.getElementById("bgPhoto");
     const testImg = new Image();
     testImg.src = "IMG-20260912-WA0017.jpg";
