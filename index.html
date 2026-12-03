@@ -132,8 +132,8 @@
       margin-bottom: 6px;
     }
 
-    .bear-stage {
-      width: 240px;
+    .scene-stage {
+      width: 250px;
       height: 185px;
       margin: 0 auto 10px;
       display: flex;
@@ -141,61 +141,32 @@
       align-items: center;
     }
 
-    .bear-svg {
-      width: 235px;
+    .scene-svg {
+      width: 245px;
       height: 180px;
       overflow: visible;
-      filter: drop-shadow(0 10px 14px rgba(74, 38, 25, 0.22));
+      filter: drop-shadow(0 10px 14px rgba(74, 38, 25, 0.2));
     }
 
-    .anim-chill {
-      transform-origin: 120px 120px;
-      animation: chillBounce 2.2s ease-in-out infinite;
+    .float-slow {
+      transform-origin: 120px 100px;
+      animation: floatSlow 2.2s ease-in-out infinite;
     }
 
-    .anim-fight-left {
-      transform-origin: 70px 115px;
-      animation: jabLeft 0.9s ease-in-out infinite;
+    .tease-wiggle {
+      transform-origin: 120px 100px;
+      animation: teaseWiggle 1.2s ease-in-out infinite;
     }
 
-    .anim-fight-right {
-      transform-origin: 170px 115px;
-      animation: jabRight 0.9s ease-in-out infinite;
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
     }
 
-    .anim-hug {
-      transform-origin: 120px 115px;
-      animation: hugSqueeze 1.4s ease-in-out infinite;
-    }
-
-    .anim-kiss {
-      transform-origin: 120px 110px;
-      animation: kissFloat 1.6s ease-in-out infinite;
-    }
-
-    @keyframes chillBounce {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
-    }
-
-    @keyframes jabLeft {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      50% { transform: translateX(12px) rotate(-10deg); }
-    }
-
-    @keyframes jabRight {
-      0%, 100% { transform: translateX(0) rotate(0deg); }
-      50% { transform: translateX(-12px) rotate(10deg); }
-    }
-
-    @keyframes hugSqueeze {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-
-    @keyframes kissFloat {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-7px) scale(1.04); }
+    @keyframes teaseWiggle {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(-3deg) translateY(-4px); }
+      75% { transform: rotate(3deg) translateY(-4px); }
     }
 
     h1 {
@@ -304,9 +275,9 @@
 
   <div class="card" id="card">
     <div class="progress-wrap" id="progressWrap"></div>
-    <div class="slide-tag" id="slideTag">Slide 1 • Chill Mode</div>
-    <div class="bear-stage" id="bearStage"></div>
-    <h1 id="title">Hey Cutie, Listen Up!</h1>
+    <div class="slide-tag" id="slideTag">Slide 1</div>
+    <div class="scene-stage" id="sceneStage"></div>
+    <h1 id="title">Hey Cutie!</h1>
     <p id="message"></p>
     <div id="perkSlot"></div>
     <div class="btn-row" id="btnRow"></div>
@@ -314,262 +285,264 @@
   </div>
 
   <script>
-    // Replace YOUR_PHONE_NUMBER_HERE with your WhatsApp number including country code (e.g. "919876543210")
-    const WHATSAPP_NUMBER = "YOUR_PHONE_NUMBER_HERE";
+    // Put your WhatsApp number with country code, e.g. "919876543210"
+    const WHATSAPP_NUMBER = "919302641817";
 
     const slides = [
       {
-        tag: "Slide 1 • Chill Mode",
-        bear: "chill",
-        title: "Hey Cutie, Stop Frowning For One Min!",
-        text: "This big chill bear is just hanging out waiting for your smile. Even when we bicker like two kids, you're still my favorite person.",
-        yesText: "Okay, Go On",
+        tag: "Slide 1 • Cute Duo",
+        scene: "duoSitting",
+        title: "Just Us Chilling Like Two Cuties",
+        text: "Brown bear and panda sitting side by side—just like our silly kiddo vibe whenever we hang out.",
+        yesText: "Aww Cute, Next",
         hasNo: true
       },
       {
-        tag: "Slide 2 • Kiddo Fight Mode",
-        bear: "fight",
-        title: "Us Fighting Like Two Tiny Bears",
-        text: "Look at these two goofy bears boxing—that's literally us when we get silly and dramatic over nothing.",
+        tag: "Slide 2 • Silly Tease",
+        scene: "teaseDuo",
+        title: "When We Act All Dramatic & Silly",
+        text: "One minute we're joking around and poking each other, and the next minute we make a whole scene over nothing.",
         yesText: "Haha True, Next",
         hasNo: true
       },
       {
-        tag: "Slide 3 • Real Talk",
-        bear: "sorry",
-        title: "I Know Why You Got Scared",
-        text: "After what happened with your friend, your fear and stress made complete sense. I should have held you close and calmed you down instead of arguing.",
+        tag: "Slide 3 • Little Guy Waving",
+        scene: "littleGuy",
+        title: "I Hear You & I Get Why You Scared",
+        text: "After what happened with your friend, your fear made total sense. I should have been calm and supportive instead of arguing.",
         yesText: "Keep Going",
         hasNo: false
       },
       {
-        tag: "Slide 4 • Honest Regret",
-        bear: "sorry",
-        title: "I'm Truly Sorry For Losing Control",
-        text: "Raising my hand in anger was a huge mistake and I felt terrible the very second it happened. You have done so much for me—you deserved patience, never hurt.",
+        tag: "Slide 4 • Heart Sorry",
+        scene: "sorryHeart",
+        title: "I'm Truly Sorry For Losing My Cool",
+        text: "Raising my hand in anger was wrong and I felt awful right away. You've done so much for me—you deserve care and respect always.",
         yesText: "I'm Listening",
         hasNo: false
       },
       {
-        tag: "Slide 5 • Big Bear Hug",
-        bear: "hug",
-        title: "A Giant Bear Hug For You",
-        text: "No matter how heated things ever get, I will never lose my temper like that again. Your respect, safety, and peace always come first.",
-        yesText: "Hug Felt, Next",
+        tag: "Slide 5 • Kissy Duo",
+        scene: "kissDuo",
+        title: "Chu~ No More Angry Face Please!",
+        text: "Sending a big cheek kiss to melt away all that gussa and bring your cute smile back.",
+        yesText: "Next Deal",
         hasNo: true
       },
       {
-        tag: "Slide 6 • Chocolate Treat",
-        bear: "treat",
-        title: "Deal #1: Unlimited Chocolates",
-        text: "This big bear brought your chocolate stash—whenever you want sweet treats, consider them already on the way.",
-        perk: "Perk Unlocked: Unlimited Favorite Chocolates",
-        yesText: "Hmm... Tell Me More",
+        tag: "Slide 6 • Chocolate Box",
+        scene: "chocolate",
+        title: "Deal #1: A Whole Box Of Chocolates",
+        text: "Forget the single bar—if you forgive me, a full box of your favorite chocolates is coming your way.",
+        perk: "Perk Unlocked: Full Chocolate Box",
+        yesText: "Ooh Nice, Next",
         hasNo: true
       },
       {
-        tag: "Slide 7 • Chill Date",
-        bear: "chill",
-        title: "Deal #2: Ice Cream & Late Night Chill",
-        text: "A relaxed ice cream or cold coffee hangout where we just laugh, act like kids, and forget all the stress.",
-        perk: "Perk Unlocked: Ice Cream / Coffee Date Pass",
-        yesText: "Sounds Good, Next",
+        tag: "Slide 7 • Ice Cream Sundae",
+        scene: "icecream",
+        title: "Deal #2: Sweet Ice Cream Treat",
+        text: "A chill ice cream hangout where we laugh like kids and keep things super light and happy.",
+        perk: "Perk Unlocked: Ice Cream Treat Pass",
+        yesText: "Next Slide",
         hasNo: true
       },
       {
-        tag: "Slide 8 • Snacks & Chai",
-        bear: "treat",
-        title: "Deal #3: Moody Snacks & Chai",
-        text: "Whatever snack or chai you crave when your mood dips, I've got you covered without a single complaint.",
-        perk: "Perk Unlocked: VIP Moody Snack & Chai Pass",
-        yesText: "Okay Next Slide",
+        tag: "Slide 8 • Warm Chai Cup",
+        scene: "chai",
+        title: "Deal #3: Hot Chai & Chill Talks",
+        text: "Whenever your mood is off, hot chai and zero-pressure talks are always on me.",
+        perk: "Perk Unlocked: Moody Chai & Chill Pass",
+        yesText: "Next Slide",
         hasNo: true
       },
       {
-        tag: "Slide 9 • Kissy & Love Mode",
-        bear: "kiss",
-        title: "Deal #4: Extra Kisses & Care",
-        text: "This kissy bear is sending extra love your way—because making you smile is my favorite job in the world.",
-        perk: "Perk Unlocked: Daily Kisses & Extra Care",
-        yesText: "Almost There...",
+        tag: "Slide 9 • Little Guy Promise",
+        scene: "littleGuy",
+        title: "Deal #4: Zero-Argument Promise",
+        text: "Next time you're stressed or upset, no fighting back—just listening, patience, and good vibes.",
+        perk: "Perk Unlocked: Peace & Patience Mode",
+        yesText: "Almost Done...",
         hasNo: true
       },
       {
-        tag: "Slide 10 • No Drama Rule",
-        bear: "hug",
-        title: "Deal #5: Zero-Argument Peace Mode",
-        text: "Next time you're upset or scared, I won't argue back—I'll listen, hug you tight, and bring snacks instead.",
-        perk: "Perk Unlocked: Full-Time Peace & Patience",
+        tag: "Slide 10 • Hug Duo",
+        scene: "hugDuo",
+        title: "Deal #5: Tightest Bear Hugs",
+        text: "Whenever you feel low or mad at me, you get a warm tight hug to reset everything.",
+        perk: "Perk Unlocked: Unlimited Tight Hugs",
         yesText: "Next Slide",
         hasNo: true
       },
       {
         tag: "Slide 11 • Final Check",
-        bear: "kiss",
+        scene: "kissDuo",
         title: "So... Are We Good Again?",
-        text: "You've seen the fighting bears, the hug bear, the kissy bear, and all the treats. Ready to smile for me?",
-        yesText: "Yes, I'm Good Now!",
+        text: "Chocolates, ice cream, chai, hugs, and kisses are all lined up. Ready to forgive me?",
+        yesText: "Yes, We're Good!",
         hasNo: true
       },
       {
-        tag: "Slide 12 • Official Make-Up",
-        bear: "hug",
-        title: "Yayyy! Send Me That Text!",
-        text: "Tap the green button below to send your message straight to my WhatsApp so we can start fresh right now!",
-        perk: "Official Peace Activated: Chocolates, Hugs & Good Vibes Unlocked!",
+        tag: "Slide 12 • WhatsApp Unlock",
+        scene: "hugDuo",
+        title: "Yayyy! Send The WhatsApp Text!",
+        text: "Tap below to open WhatsApp and send your message so all our masti and treats are officially unlocked!",
+        perk: "All Masti & Treats Unlocked!",
         isFinal: true
       }
     ];
 
-    function getBearSvg(type) {
-      if (type === "fight") {
-        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
-          '<g class="anim-fight-left">' +
-            '<circle cx="48" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="88" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="68" cy="70" r="30" fill="#9c6242" />' +
-            '<circle cx="68" cy="118" r="28" fill="#9c6242" />' +
-            '<path d="M52 61 L64 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
-            '<path d="M84 61 L72 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
-            '<circle cx="58" cy="68" r="4" fill="#241512" />' +
-            '<circle cx="78" cy="68" r="4" fill="#241512" />' +
-            '<ellipse cx="68" cy="78" rx="11" ry="8" fill="#ebd0be" />' +
-            '<circle cx="68" cy="76" r="4" fill="#3a221c" />' +
-            '<path d="M62 84 Q68 80 74 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />' +
-            '<circle cx="104" cy="106" r="15" fill="#e54b67" stroke="#b52d47" stroke-width="2.5" />' +
-          '</g>' +
-          '<g class="anim-fight-right">' +
-            '<circle cx="152" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="192" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="172" cy="70" r="30" fill="#b37756" />' +
-            '<circle cx="172" cy="118" r="28" fill="#b37756" />' +
-            '<path d="M156 61 L168 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
-            '<path d="M188 61 L176 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
-            '<circle cx="162" cy="68" r="4" fill="#241512" />' +
-            '<circle cx="182" cy="68" r="4" fill="#241512" />' +
-            '<ellipse cx="172" cy="78" rx="11" ry="8" fill="#f3dad0" />' +
-            '<circle cx="172" cy="76" r="4" fill="#3a221c" />' +
-            '<path d="M166 84 Q172 80 178 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />' +
-            '<circle cx="136" cy="106" r="15" fill="#f27c63" stroke="#c4533b" stroke-width="2.5" />' +
+    function drawBrownBear(x, y, scale, flip, mood) {
+      const dir = flip ? -1 : 1;
+      let mouth = '<path d="M-8 9 Q0 16 8 9" stroke="#3a221c" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+      if (mood === "kiss") {
+        mouth = '<circle cx="0" cy="10" r="4" fill="#e54b67"/>';
+      } else if (mood === "sorry") {
+        mouth = '<path d="M-7 13 Q0 8 7 13" stroke="#3a221c" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+      }
+      return '<g transform="translate(' + x + ',' + y + ') scale(' + (scale * dir) + ',' + scale + ')">' +
+        '<circle cx="-22" cy="-24" r="13" fill="#8b5438"/>' +
+        '<circle cx="22" cy="-24" r="13" fill="#8b5438"/>' +
+        '<ellipse cx="0" cy="24" rx="28" ry="23" fill="#9b6042"/>' +
+        '<ellipse cx="0" cy="26" rx="16" ry="14" fill="#e5b69b"/>' +
+        '<circle cx="0" cy="-6" r="27" fill="#a86a4a"/>' +
+        '<circle cx="-14" cy="1" r="5" fill="#f39aa8" opacity="0.7"/>' +
+        '<circle cx="14" cy="1" r="5" fill="#f39aa8" opacity="0.7"/>' +
+        '<circle cx="-10" cy="-8" r="3.6" fill="#231411"/>' +
+        '<circle cx="10" cy="-8" r="3.6" fill="#231411"/>' +
+        '<ellipse cx="0" cy="3" rx="10" ry="7.5" fill="#ebd0be"/>' +
+        '<circle cx="0" cy="0" r="4" fill="#3a221c"/>' +
+        mouth +
+      '</g>';
+    }
+
+    function drawWhitePanda(x, y, scale, flip, mood) {
+      const dir = flip ? -1 : 1;
+      let mouth = '<path d="M-7 9 Q0 15 7 9" stroke="#2c2424" stroke-width="2.5" fill="none" stroke-linecap="round"/>';
+      if (mood === "shy") {
+        mouth = '<circle cx="0" cy="11" r="3.5" fill="#e54b67"/>';
+      }
+      return '<g transform="translate(' + x + ',' + y + ') scale(' + (scale * dir) + ',' + scale + ')">' +
+        '<circle cx="-21" cy="-23" r="12" fill="#2b2526"/>' +
+        '<circle cx="21" cy="-23" r="12" fill="#2b2526"/>' +
+        '<ellipse cx="0" cy="24" rx="27" ry="22" fill="#ffffff" stroke="#ded6d4" stroke-width="2"/>' +
+        '<circle cx="0" cy="-6" r="26" fill="#ffffff" stroke="#ded6d4" stroke-width="2"/>' +
+        '<ellipse cx="-10" cy="-7" rx="6" ry="7.5" transform="rotate(-14 -10 -7)" fill="#2b2526"/>' +
+        '<ellipse cx="10" cy="-7" rx="6" ry="7.5" transform="rotate(14 10 -7)" fill="#2b2526"/>' +
+        '<circle cx="-10" cy="-7" r="2.2" fill="#ffffff"/>' +
+        '<circle cx="10" cy="-7" r="2.2" fill="#ffffff"/>' +
+        '<circle cx="-14" cy="2" r="5" fill="#ff8fa3" opacity="0.65"/>' +
+        '<circle cx="14" cy="2" r="5" fill="#ff8fa3" opacity="0.65"/>' +
+        '<circle cx="0" cy="2" r="3.5" fill="#2b2526"/>' +
+        mouth +
+      '</g>';
+    }
+
+    function getSceneSvg(type) {
+      if (type === "duoSitting") {
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="float-slow">' +
+            drawBrownBear(84, 102, 1.05, false, "normal") +
+            drawWhitePanda(152, 104, 1.02, true, "normal") +
+            '<path d="M120 52 C113 46, 110 40, 115 37 C118 35, 120 38, 120 39 C120 38, 122 35, 125 37 C130 40, 127 46, 120 52 Z" fill="#e54b67"/>' +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "kiss") {
-        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
-          '<g class="anim-kiss">' +
-            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
-            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-            '<circle cx="92" cy="80" r="8" fill="#ff758f" opacity="0.75" />' +
-            '<circle cx="148" cy="80" r="8" fill="#ff758f" opacity="0.75" />' +
-            '<path d="M100 68 Q106 62 112 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />' +
-            '<path d="M128 68 Q134 62 140 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />' +
-            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
-            '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
-            '<circle cx="120" cy="86" r="4.2" fill="#e54b67" />' +
-            '<path d="M172 48 C164 42, 161 35, 167 31 C170 29, 172 32, 172 33 C172 32, 174 29, 177 31 C183 35, 180 42, 172 48 Z" fill="#e54b67" />' +
-            '<path d="M62 38 C56 34, 54 29, 58 26 C60 25, 62 27, 62 28 C62 27, 64 25, 66 26 C70 29, 68 34, 62 38 Z" fill="#ff758f" />' +
+      if (type === "teaseDuo") {
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="tease-wiggle">' +
+            drawBrownBear(82, 104, 1.04, false, "normal") +
+            drawWhitePanda(154, 102, 1.04, true, "shy") +
+            '<line x1="112" y1="108" x2="128" y2="108" stroke="#e54b67" stroke-width="4" stroke-linecap="round"/>' +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "hug") {
-        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
-          '<g class="anim-hug">' +
-            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="122" rx="42" ry="35" fill="#9c6242" />' +
-            '<ellipse cx="120" cy="124" rx="25" ry="22" fill="#e6b79c" />' +
-            '<ellipse cx="72" cy="112" rx="22" ry="12" transform="rotate(-18 72 112)" fill="#9c6242" />' +
-            '<ellipse cx="168" cy="112" rx="22" ry="12" transform="rotate(18 168 112)" fill="#9c6242" />' +
-            '<circle cx="56" cy="118" r="10" fill="#d9a182" />' +
-            '<circle cx="184" cy="118" r="10" fill="#d9a182" />' +
-            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-            '<circle cx="92" cy="80" r="8" fill="#f39aa8" opacity="0.7" />' +
-            '<circle cx="148" cy="80" r="8" fill="#f39aa8" opacity="0.7" />' +
-            '<circle cx="106" cy="68" r="5" fill="#241512" />' +
-            '<circle cx="134" cy="68" r="5" fill="#241512" />' +
-            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
-            '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
-            '<path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-            '<path d="M120 136 C107 127, 103 115, 112 109 C116 106, 120 111, 120 113 C120 111, 124 106, 128 109 C137 115, 133 127, 120 136 Z" fill="#e54b67" />' +
+      if (type === "littleGuy") {
+        // Cute little boy / guy character waving
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="float-slow">' +
+            '<circle cx="120" cy="64" r="27" fill="#f4c29f"/>' +
+            '<path d="M93 62 Q95 32 122 34 Q147 34 147 62 Q132 48 114 50 Q102 52 93 62 Z" fill="#2c201d"/>' +
+            '<circle cx="109" cy="66" r="3.5" fill="#241512"/>' +
+            '<circle cx="131" cy="66" r="3.5" fill="#241512"/>' +
+            '<circle cx="101" cy="73" r="4.5" fill="#ff8fa3" opacity="0.6"/>' +
+            '<circle cx="139" cy="73" r="4.5" fill="#ff8fa3" opacity="0.6"/>' +
+            '<path d="M113 77 Q120 84 127 77" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round"/>' +
+            '<rect x="98" y="94" width="44" height="46" rx="14" fill="#4f7cac"/>' +
+            '<path d="M96 104 L74 82" stroke="#f4c29f" stroke-width="10" stroke-linecap="round"/>' +
+            '<path d="M144 104 L164 118" stroke="#f4c29f" stroke-width="10" stroke-linecap="round"/>' +
+            '<rect x="103" y="138" width="14" height="24" rx="6" fill="#2f3e4e"/>' +
+            '<rect x="123" y="138" width="14" height="24" rx="6" fill="#2f3e4e"/>' +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "treat") {
-        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
-          '<g class="anim-chill">' +
-            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
-            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-            '<circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
-            '<circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
-            '<circle cx="106" cy="68" r="5" fill="#241512" />' +
-            '<circle cx="134" cy="68" r="5" fill="#241512" />' +
-            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
-            '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
-            '<path d="M112 84 Q120 92 128 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-            '<rect x="98" y="106" width="44" height="32" rx="6" fill="#5c321e" stroke="#3a1d10" stroke-width="2.5" />' +
-            '<line x1="120" y1="106" x2="120" y2="138" stroke="#3a1d10" stroke-width="2" />' +
-            '<line x1="98" y1="122" x2="142" y2="122" stroke="#3a1d10" stroke-width="2" />' +
+      if (type === "sorryHeart") {
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="float-slow">' +
+            drawBrownBear(120, 106, 1.12, false, "sorry") +
+            '<path d="M120 132 C104 120, 99 106, 110 99 C115 96, 120 101, 120 103 C120 101, 125 96, 130 99 C141 106, 136 120, 120 132 Z" fill="#e54b67"/>' +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "sorry") {
-        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
-          '<g class="anim-chill">' +
-            '<circle cx="84" cy="46" r="22" fill="#8d5537" />' +
-            '<circle cx="156" cy="46" r="22" fill="#8d5537" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#7d482c" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#7d482c" />' +
-            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-            '<circle cx="120" cy="74" r="39" fill="#9c6242" />' +
-            '<path d="M98 62 L112 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />' +
-            '<path d="M142 62 L128 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />' +
-            '<circle cx="106" cy="69" r="5" fill="#241512" />' +
-            '<circle cx="134" cy="69" r="5" fill="#241512" />' +
-            '<ellipse cx="120" cy="81" rx="15" ry="11" fill="#ebd0be" />' +
-            '<circle cx="120" cy="77" r="5.5" fill="#3a221c" />' +
-            '<path d="M113 88 Q120 83 127 88" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-            '<ellipse cx="109" cy="116" rx="10" ry="14" transform="rotate(-15 109 116)" fill="#d9a182" />' +
-            '<ellipse cx="131" cy="116" rx="10" ry="14" transform="rotate(15 131 116)" fill="#d9a182" />' +
+      if (type === "kissDuo") {
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="float-slow">' +
+            drawBrownBear(88, 104, 1.05, false, "kiss") +
+            drawWhitePanda(148, 104, 1.02, true, "shy") +
+            '<path d="M122 58 C115 52, 112 46, 117 43 C120 41, 122 44, 122 45 C122 44, 124 41, 127 43 C132 46, 129 52, 122 58 Z" fill="#ff4d6d"/>' +
+            '<path d="M158 42 C153 38, 151 33, 155 31 C157 29, 158 31, 158 32 C158 31, 160 29, 162 31 C166 33, 164 38, 158 42 Z" fill="#ff8fa3"/>' +
           '</g>' +
         '</svg>';
       }
 
-      return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
-        '<g class="anim-chill">' +
-          '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-          '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-          '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-          '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-          '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
-          '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-          '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-          '<circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
-          '<circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
-          '<circle cx="106" cy="68" r="5" fill="#241512" />' +
-          '<circle cx="134" cy="68" r="5" fill="#241512" />' +
-          '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
-          '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
-          '<path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-          '<rect x="93" y="62" width="22" height="12" rx="4" fill="#241512" />' +
-          '<rect x="125" y="62" width="22" height="12" rx="4" fill="#241512" />' +
-          '<line x1="115" y1="67" x2="125" y2="67" stroke="#241512" stroke-width="3" />' +
+      if (type === "chocolate") {
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="float-slow">' +
+            '<rect x="65" y="45" width="110" height="92" rx="16" fill="#6b3822" stroke="#472212" stroke-width="3"/>' +
+            '<rect x="75" y="55" width="40" height="32" rx="6" fill="#8d4d30"/>' +
+            '<rect x="125" y="55" width="40" height="32" rx="6" fill="#8d4d30"/>' +
+            '<rect x="75" y="95" width="40" height="32" rx="6" fill="#8d4d30"/>' +
+            '<rect x="125" y="95" width="40" height="32" rx="6" fill="#8d4d30"/>' +
+            '<path d="M120 34 C114 29, 112 24, 116 22 C118 20, 120 22, 120 23 C120 22, 122 20, 124 22 C128 24, 126 29, 120 34 Z" fill="#e54b67"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (type === "icecream") {
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="float-slow">' +
+            '<polygon points="92,92 148,92 120,162" fill="#e09f5a" stroke="#b57838" stroke-width="2.5"/>' +
+            '<circle cx="120" cy="76" r="28" fill="#ffb3c1"/>' +
+            '<circle cx="102" cy="88" r="20" fill="#fff0f3"/>' +
+            '<circle cx="138" cy="88" r="20" fill="#fff0f3"/>' +
+            '<circle cx="120" cy="46" r="8" fill="#e54b67"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      if (type === "chai") {
+        return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+          '<g class="float-slow">' +
+            '<path d="M102 44 Q96 32 104 22" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>' +
+            '<path d="M124 44 Q118 32 126 22" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.8"/>' +
+            '<rect x="76" y="56" width="84" height="78" rx="18" fill="#fff8f2" stroke="#c88a65" stroke-width="3"/>' +
+            '<path d="M160 72 Q182 72 182 95 Q182 118 160 118" stroke="#c88a65" stroke-width="8" fill="none" stroke-linecap="round"/>' +
+            '<ellipse cx="118" cy="142" rx="56" ry="8" fill="#e6ccb2"/>' +
+          '</g>' +
+        '</svg>';
+      }
+
+      // hugDuo
+      return '<svg class="scene-svg" viewBox="0 0 240 180" aria-hidden="true">' +
+        '<g class="float-slow">' +
+          drawBrownBear(96, 104, 1.06, false, "normal") +
+          drawWhitePanda(140, 104, 1.04, true, "normal") +
+          '<ellipse cx="118" cy="112" rx="34" ry="12" fill="#a86a4a"/>' +
+          '<path d="M118 60 C110 53, 106 46, 112 42 C115 40, 118 43, 118 44 C118 43, 121 40, 124 42 C130 46, 126 53, 118 60 Z" fill="#e54b67"/>' +
         '</g>' +
       '</svg>';
     }
@@ -627,28 +600,38 @@
       const noBtn = document.getElementById("noBtn");
       if (noBtn) {
         noBtn.style.position = "static";
-        noBtn.style.left = "";
-        noBtn.style.top = "";
+        noBtn.style.left = "auto";
+        noBtn.style.top = "auto";
       }
     }
 
     function moveNoButton() {
       const noBtn = document.getElementById("noBtn");
       if (!noBtn) return;
+
       noBtn.textContent = runawayTexts[runawayCount % runawayTexts.length];
       runawayCount++;
       playTone(698.46, 0.14);
 
-      const pad = 20;
-      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
-      const maxY = Math.max(70, window.innerHeight - noBtn.offsetHeight - pad);
-      const x = Math.floor(pad + Math.random() * (maxX - pad));
-      const y = Math.floor(70 + Math.random() * (maxY - 70));
+      const pad = 16;
+      const topSafe = 68;
+      const vw = document.documentElement.clientWidth || window.innerWidth;
+      const vh = window.documentElement.clientHeight || window.innerHeight;
+      const bw = noBtn.offsetWidth || 100;
+      const bh = noBtn.offsetHeight || 44;
+
+      const maxX = Math.max(pad, vw - bw - pad);
+      const maxY = Math.max(topSafe, vh - bh - pad);
+
+      const x = Math.min(maxX, Math.max(pad, Math.floor(pad + Math.random() * (maxX - pad + 1))));
+      const y = Math.min(maxY, Math.max(topSafe, Math.floor(topSafe + Math.random() * (maxY - topSafe + 1))));
 
       noBtn.style.position = "fixed";
       noBtn.style.left = x + "px";
       noBtn.style.top = y + "px";
     }
+
+    window.addEventListener("resize", resetNoButton);
 
     function renderDots() {
       const wrap = document.getElementById("progressWrap");
@@ -670,7 +653,7 @@
 
       document.getElementById("slideCounter").textContent = "Slide " + (index + 1) + " / " + slides.length;
       document.getElementById("slideTag").textContent = s.tag;
-      document.getElementById("bearStage").innerHTML = getBearSvg(s.bear);
+      document.getElementById("sceneStage").innerHTML = getSceneSvg(s.scene);
       document.getElementById("title").textContent = s.title;
       document.getElementById("message").textContent = s.text;
       document.getElementById("perkSlot").innerHTML = s.perk
