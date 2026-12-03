@@ -132,7 +132,6 @@
       margin-bottom: 6px;
     }
 
-    /* Big Bear Stage */
     .bear-stage {
       width: 240px;
       height: 185px;
@@ -306,20 +305,17 @@
   <div class="card" id="card">
     <div class="progress-wrap" id="progressWrap"></div>
     <div class="slide-tag" id="slideTag">Slide 1 • Chill Mode</div>
-
     <div class="bear-stage" id="bearStage"></div>
-
     <h1 id="title">Hey Cutie, Listen Up!</h1>
     <p id="message"></p>
     <div id="perkSlot"></div>
-
     <div class="btn-row" id="btnRow"></div>
     <div class="note-small" id="hintText"></div>
   </div>
 
   <script>
     // Replace YOUR_PHONE_NUMBER_HERE with your WhatsApp number including country code (e.g. "919876543210")
-    const WHATSAPP_NUMBER = "919302641817";
+    const WHATSAPP_NUMBER = "YOUR_PHONE_NUMBER_HERE";
 
     const slides = [
       {
@@ -334,7 +330,7 @@
         tag: "Slide 2 • Kiddo Fight Mode",
         bear: "fight",
         title: "Us Fighting Like Two Tiny Bears",
-        text: "Look at these two goofy bears boxing with pillows—that's literally us when we get silly and dramatic over nothing.",
+        text: "Look at these two goofy bears boxing—that's literally us when we get silly and dramatic over nothing.",
         yesText: "Haha True, Next",
         hasNo: true
       },
@@ -427,186 +423,155 @@
 
     function getBearSvg(type) {
       if (type === "fight") {
-        return `
-          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
-            <!-- Left Fighting Bear -->
-            <g class="anim-fight-left">
-              <circle cx="48" cy="48" r="18" fill="#8d5537" />
-              <circle cx="88" cy="48" r="18" fill="#8d5537" />
-              <circle cx="68" cy="70" r="30" fill="#9c6242" />
-              <circle cx="68" cy="118" r="28" fill="#9c6242" />
-              <!-- Angry brows & eyes -->
-              <path d="M52 61 L64 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
-              <path d="M84 61 L72 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
-              <circle cx="58" cy="68" r="4" fill="#241512" />
-              <circle cx="78" cy="68" r="4" fill="#241512" />
-              <ellipse cx="68" cy="78" rx="11" ry="8" fill="#ebd0be" />
-              <circle cx="68" cy="76" r="4" fill="#3a221c" />
-              <path d="M62 84 Q68 80 74 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />
-              <!-- Boxing glove arm -->
-              <circle cx="104" cy="106" r="15" fill="#e54b67" stroke="#b52d47" stroke-width="2.5" />
-            </g>
-
-            <!-- Right Fighting Bear -->
-            <g class="anim-fight-right">
-              <circle cx="152" cy="48" r="18" fill="#8d5537" />
-              <circle cx="192" cy="48" r="18" fill="#8d5537" />
-              <circle cx="172" cy="70" r="30" fill="#b37756" />
-              <circle cx="172" cy="118" r="28" fill="#b37756" />
-              <path d="M156 61 L168 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
-              <path d="M188 61 L176 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />
-              <circle cx="162" cy="68" r="4" fill="#241512" />
-              <circle cx="182" cy="68" r="4" fill="#241512" />
-              <ellipse cx="172" cy="78" rx="11" ry="8" fill="#f3dad0" />
-              <circle cx="172" cy="76" r="4" fill="#3a221c" />
-              <path d="M166 84 Q172 80 178 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />
-              <circle cx="136" cy="106" r="15" fill="#f27c63" stroke="#c4533b" stroke-width="2.5" />
-            </g>
-          </svg>
-        `;
+        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
+          '<g class="anim-fight-left">' +
+            '<circle cx="48" cy="48" r="18" fill="#8d5537" />' +
+            '<circle cx="88" cy="48" r="18" fill="#8d5537" />' +
+            '<circle cx="68" cy="70" r="30" fill="#9c6242" />' +
+            '<circle cx="68" cy="118" r="28" fill="#9c6242" />' +
+            '<path d="M52 61 L64 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
+            '<path d="M84 61 L72 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
+            '<circle cx="58" cy="68" r="4" fill="#241512" />' +
+            '<circle cx="78" cy="68" r="4" fill="#241512" />' +
+            '<ellipse cx="68" cy="78" rx="11" ry="8" fill="#ebd0be" />' +
+            '<circle cx="68" cy="76" r="4" fill="#3a221c" />' +
+            '<path d="M62 84 Q68 80 74 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />' +
+            '<circle cx="104" cy="106" r="15" fill="#e54b67" stroke="#b52d47" stroke-width="2.5" />' +
+          '</g>' +
+          '<g class="anim-fight-right">' +
+            '<circle cx="152" cy="48" r="18" fill="#8d5537" />' +
+            '<circle cx="192" cy="48" r="18" fill="#8d5537" />' +
+            '<circle cx="172" cy="70" r="30" fill="#b37756" />' +
+            '<circle cx="172" cy="118" r="28" fill="#b37756" />' +
+            '<path d="M156 61 L168 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
+            '<path d="M188 61 L176 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
+            '<circle cx="162" cy="68" r="4" fill="#241512" />' +
+            '<circle cx="182" cy="68" r="4" fill="#241512" />' +
+            '<ellipse cx="172" cy="78" rx="11" ry="8" fill="#f3dad0" />' +
+            '<circle cx="172" cy="76" r="4" fill="#3a221c" />' +
+            '<path d="M166 84 Q172 80 178 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />' +
+            '<circle cx="136" cy="106" r="15" fill="#f27c63" stroke="#c4533b" stroke-width="2.5" />' +
+          '</g>' +
+        '</svg>';
       }
 
       if (type === "kiss") {
-        return `
-          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
-            <g class="anim-kiss">
-              <circle cx="84" cy="44" r="22" fill="#9c6242" />
-              <circle cx="156" cy="44" r="22" fill="#9c6242" />
-              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
-              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
-              <ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />
-              <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
-              <!-- Head -->
-              <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
-              <circle cx="92" cy="80" r="8" fill="#ff758f" opacity="0.75" />
-              <circle cx="148" cy="80" r="8" fill="#ff758f" opacity="0.75" />
-              <!-- Happy winking/closed eyes -->
-              <path d="M100 68 Q106 62 112 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />
-              <path d="M128 68 Q134 62 140 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />
-              <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
-              <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
-              <!-- Kissy lips -->
-              <circle cx="120" cy="86" r="4.2" fill="#e54b67" />
-              <!-- Floating hearts -->
-              <path d="M172 48 C164 42, 161 35, 167 31 C170 29, 172 32, 172 33 C172 32, 174 29, 177 31 C183 35, 180 42, 172 48 Z" fill="#e54b67" />
-              <path d="M62 38 C56 34, 54 29, 58 26 C60 25, 62 27, 62 28 C62 27, 64 25, 66 26 C70 29, 68 34, 62 38 Z" fill="#ff758f" />
-            </g>
-          </svg>
-        `;
+        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
+          '<g class="anim-kiss">' +
+            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
+            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
+            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
+            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
+            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
+            '<circle cx="92" cy="80" r="8" fill="#ff758f" opacity="0.75" />' +
+            '<circle cx="148" cy="80" r="8" fill="#ff758f" opacity="0.75" />' +
+            '<path d="M100 68 Q106 62 112 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />' +
+            '<path d="M128 68 Q134 62 140 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />' +
+            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
+            '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
+            '<circle cx="120" cy="86" r="4.2" fill="#e54b67" />' +
+            '<path d="M172 48 C164 42, 161 35, 167 31 C170 29, 172 32, 172 33 C172 32, 174 29, 177 31 C183 35, 180 42, 172 48 Z" fill="#e54b67" />' +
+            '<path d="M62 38 C56 34, 54 29, 58 26 C60 25, 62 27, 62 28 C62 27, 64 25, 66 26 C70 29, 68 34, 62 38 Z" fill="#ff758f" />' +
+          '</g>' +
+        '</svg>';
       }
 
       if (type === "hug") {
-        return `
-          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
-            <g class="anim-hug">
-              <circle cx="84" cy="44" r="22" fill="#9c6242" />
-              <circle cx="156" cy="44" r="22" fill="#9c6242" />
-              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
-              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
-              <ellipse cx="120" cy="122" rx="42" ry="35" fill="#9c6242" />
-              <ellipse cx="120" cy="124" rx="25" ry="22" fill="#e6b79c" />
-              <!-- Wide hugging arms -->
-              <ellipse cx="72" cy="112" rx="22" ry="12" transform="rotate(-18 72 112)" fill="#9c6242" />
-              <ellipse cx="168" cy="112" rx="22" ry="12" transform="rotate(18 168 112)" fill="#9c6242" />
-              <circle cx="56" cy="118" r="10" fill="#d9a182" />
-              <circle cx="184" cy="118" r="10" fill="#d9a182" />
-              <!-- Head -->
-              <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
-              <circle cx="92" cy="80" r="8" fill="#f39aa8" opacity="0.7" />
-              <circle cx="148" cy="80" r="8" fill="#f39aa8" opacity="0.7" />
-              <circle cx="106" cy="68" r="5" fill="#241512" />
-              <circle cx="134" cy="68" r="5" fill="#241512" />
-              <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
-              <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
-              <path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
-              <!-- Big heart on chest -->
-              <path d="M120 136 C107 127, 103 115, 112 109 C116 106, 120 111, 120 113 C120 111, 124 106, 128 109 C137 115, 133 127, 120 136 Z" fill="#e54b67" />
-            </g>
-          </svg>
-        `;
+        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
+          '<g class="anim-hug">' +
+            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
+            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
+            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+            '<ellipse cx="120" cy="122" rx="42" ry="35" fill="#9c6242" />' +
+            '<ellipse cx="120" cy="124" rx="25" ry="22" fill="#e6b79c" />' +
+            '<ellipse cx="72" cy="112" rx="22" ry="12" transform="rotate(-18 72 112)" fill="#9c6242" />' +
+            '<ellipse cx="168" cy="112" rx="22" ry="12" transform="rotate(18 168 112)" fill="#9c6242" />' +
+            '<circle cx="56" cy="118" r="10" fill="#d9a182" />' +
+            '<circle cx="184" cy="118" r="10" fill="#d9a182" />' +
+            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
+            '<circle cx="92" cy="80" r="8" fill="#f39aa8" opacity="0.7" />' +
+            '<circle cx="148" cy="80" r="8" fill="#f39aa8" opacity="0.7" />' +
+            '<circle cx="106" cy="68" r="5" fill="#241512" />' +
+            '<circle cx="134" cy="68" r="5" fill="#241512" />' +
+            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
+            '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
+            '<path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
+            '<path d="M120 136 C107 127, 103 115, 112 109 C116 106, 120 111, 120 113 C120 111, 124 106, 128 109 C137 115, 133 127, 120 136 Z" fill="#e54b67" />' +
+          '</g>' +
+        '</svg>';
       }
 
       if (type === "treat") {
-        return `
-          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
-            <g class="anim-chill">
-              <circle cx="84" cy="44" r="22" fill="#9c6242" />
-              <circle cx="156" cy="44" r="22" fill="#9c6242" />
-              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
-              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
-              <ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />
-              <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
-              <!-- Head -->
-              <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
-              <circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
-              <circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
-              <circle cx="106" cy="68" r="5" fill="#241512" />
-              <circle cx="134" cy="68" r="5" fill="#241512" />
-              <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
-              <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
-              <path d="M112 84 Q120 92 128 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
-              <!-- Chocolate bar held in front -->
-              <rect x="98" y="106" width="44" height="32" rx="6" fill="#5c321e" stroke="#3a1d10" stroke-width="2.5" />
-              <line x1="120" y1="106" x2="120" y2="138" stroke="#3a1d10" stroke-width="2" />
-              <line x1="98" y1="122" x2="142" y2="122" stroke="#3a1d10" stroke-width="2" />
-            </g>
-          </svg>
-        `;
+        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
+          '<g class="anim-chill">' +
+            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
+            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
+            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
+            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
+            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
+            '<circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
+            '<circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
+            '<circle cx="106" cy="68" r="5" fill="#241512" />' +
+            '<circle cx="134" cy="68" r="5" fill="#241512" />' +
+            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
+            '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
+            '<path d="M112 84 Q120 92 128 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
+            '<rect x="98" y="106" width="44" height="32" rx="6" fill="#5c321e" stroke="#3a1d10" stroke-width="2.5" />' +
+            '<line x1="120" y1="106" x2="120" y2="138" stroke="#3a1d10" stroke-width="2" />' +
+            '<line x1="98" y1="122" x2="142" y2="122" stroke="#3a1d10" stroke-width="2" />' +
+          '</g>' +
+        '</svg>';
       }
 
       if (type === "sorry") {
-        return `
-          <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
-            <g class="anim-chill">
-              <circle cx="84" cy="46" r="22" fill="#8d5537" />
-              <circle cx="156" cy="46" r="22" fill="#8d5537" />
-              <ellipse cx="96" cy="154" rx="20" ry="13" fill="#7d482c" />
-              <ellipse cx="144" cy="154" rx="20" ry="13" fill="#7d482c" />
-              <ellipse cx="120" cy="122" rx="40" ry="34" fill="#8d5537" />
-              <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
-              <!-- Head -->
-              <circle cx="120" cy="74" r="39" fill="#9c6242" />
-              <!-- Sorry angled brows -->
-              <path d="M98 62 L112 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />
-              <path d="M142 62 L128 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />
-              <circle cx="106" cy="69" r="5" fill="#241512" />
-              <circle cx="134" cy="69" r="5" fill="#241512" />
-              <ellipse cx="120" cy="81" rx="15" ry="11" fill="#ebd0be" />
-              <circle cx="120" cy="77" r="5.5" fill="#3a221c" />
-              <path d="M113 88 Q120 83 127 88" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
-              <!-- Hands together apologizing -->
-              <ellipse cx="109" cy="116" rx="10" ry="14" transform="rotate(-15 109 116)" fill="#d9a182" />
-              <ellipse cx="131" cy="116" rx="10" ry="14" transform="rotate(15 131 116)" fill="#d9a182" />
-            </g>
-          </svg>
-        `;
+        return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
+          '<g class="anim-chill">' +
+            '<circle cx="84" cy="46" r="22" fill="#8d5537" />' +
+            '<circle cx="156" cy="46" r="22" fill="#8d5537" />' +
+            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#7d482c" />' +
+            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#7d482c" />' +
+            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#8d5537" />' +
+            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
+            '<circle cx="120" cy="74" r="39" fill="#9c6242" />' +
+            '<path d="M98 62 L112 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />' +
+            '<path d="M142 62 L128 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />' +
+            '<circle cx="106" cy="69" r="5" fill="#241512" />' +
+            '<circle cx="134" cy="69" r="5" fill="#241512" />' +
+            '<ellipse cx="120" cy="81" rx="15" ry="11" fill="#ebd0be" />' +
+            '<circle cx="120" cy="77" r="5.5" fill="#3a221c" />' +
+            '<path d="M113 88 Q120 83 127 88" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
+            '<ellipse cx="109" cy="116" rx="10" ry="14" transform="rotate(-15 109 116)" fill="#d9a182" />' +
+            '<ellipse cx="131" cy="116" rx="10" ry="14" transform="rotate(15 131 116)" fill="#d9a182" />' +
+          '</g>' +
+        '</svg>';
       }
 
-      // Default: chill
-      return `
-        <svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">
-          <g class="anim-chill">
-            <circle cx="84" cy="44" r="22" fill="#9c6242" />
-            <circle cx="156" cy="44" r="22" fill="#9c6242" />
-            <ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />
-            <ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />
-            <ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />
-            <ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />
-            <circle cx="120" cy="72" r="39" fill="#ab6e4d" />
-            <circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
-            <circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />
-            <circle cx="106" cy="68" r="5" fill="#241512" />
-            <circle cx="134" cy="68" r="5" fill="#241512" />
-            <ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />
-            <circle cx="120" cy="76" r="5.5" fill="#3a221c" />
-            <path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
-            <!-- Chill sunglasses -->
-            <rect x="93" y="62" width="22" height="12" rx="4" fill="#241512" />
-            <rect x="125" y="62" width="22" height="12" rx="4" fill="#241512" />
-            <line x1="115" y1="67" x2="125" y2="67" stroke="#241512" stroke-width="3" />
-          </svg>
-        `;
-      }
+      return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
+        '<g class="anim-chill">' +
+          '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
+          '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
+          '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+          '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
+          '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
+          '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
+          '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
+          '<circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
+          '<circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
+          '<circle cx="106" cy="68" r="5" fill="#241512" />' +
+          '<circle cx="134" cy="68" r="5" fill="#241512" />' +
+          '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
+          '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
+          '<path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
+          '<rect x="93" y="62" width="22" height="12" rx="4" fill="#241512" />' +
+          '<rect x="125" y="62" width="22" height="12" rx="4" fill="#241512" />' +
+          '<line x1="115" y1="67" x2="125" y2="67" stroke="#241512" stroke-width="3" />' +
+        '</g>' +
+      '</svg>';
     }
 
     const runawayTexts = [
@@ -623,7 +588,7 @@
     let audioCtx = null;
     let tuneTimer = null;
 
-    function playTone(freq, dur = 0.25) {
+    function playTone(freq, dur) {
       if (!musicOn) return;
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -703,13 +668,13 @@
       card.offsetHeight;
       card.style.animation = "cardEnter 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15)";
 
-      document.getElementById("slideCounter").textContent = `Slide ${index + 1} / ${slides.length}`;
+      document.getElementById("slideCounter").textContent = "Slide " + (index + 1) + " / " + slides.length;
       document.getElementById("slideTag").textContent = s.tag;
       document.getElementById("bearStage").innerHTML = getBearSvg(s.bear);
       document.getElementById("title").textContent = s.title;
       document.getElementById("message").textContent = s.text;
       document.getElementById("perkSlot").innerHTML = s.perk
-        ? `<div class="perk-box">${s.perk}</div>`
+        ? '<div class="perk-box">' + s.perk + '</div>'
         : "";
 
       const btnRow = document.getElementById("btnRow");
@@ -719,24 +684,22 @@
         const waText = encodeURIComponent(
           "Haan main maan chuki hoon! Ab tumhari saari masti aur treats wapas unlock ho chuki hain!"
         );
-        const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
-        btnRow.innerHTML = `
-          <a class="btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">Send Message on WhatsApp</a>
-          <button class="btn-back" onclick="restart()">Replay</button>
-        `;
+        const waHref = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + waText;
+        btnRow.innerHTML =
+          '<a class="btn-wa" href="' + waHref + '" target="_blank" rel="noopener noreferrer">Send Message on WhatsApp</a>' +
+          '<button class="btn-back" onclick="restart()">Replay</button>';
         hintText.textContent = "Tap the green button to open WhatsApp with your message ready";
       } else {
         const backBtn = index > 0
-          ? `<button class="btn-back" onclick="prevSlide()">Back</button>`
+          ? '<button class="btn-back" onclick="prevSlide()">Back</button>'
           : "";
         const noBtn = s.hasNo
-          ? `<button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Not Yet</button>`
+          ? '<button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Not Yet</button>'
           : "";
-        btnRow.innerHTML = `
-          ${backBtn}
-          <button class="btn-yes" onclick="nextSlide()">${s.yesText}</button>
-          ${noBtn}
-        `;
+        btnRow.innerHTML =
+          backBtn +
+          '<button class="btn-yes" onclick="nextSlide()">' + s.yesText + '</button>' +
+          noBtn;
         hintText.textContent = s.hasNo
           ? "Try catching 'Not Yet' if you can"
           : "Tap the main button to continue";
