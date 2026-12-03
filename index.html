@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meri Cute Si Biwi Ke Liye ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            background-color: #261c1a;
+            padding: 20px;
+        }
+
+        /* Background Photo Layer */
+        .bg-photo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('photo.jpg');
+            background-size: cover;
+            background-position: center 25%;
+            filter: blur(5px) brightness(0.52) saturate(1.1);
+            transform: scale(1.06);
+            z-index: 1;
+        }
+
+        /* Soft warm overlay over photo */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(255, 180, 140, 0.14), rgba(20, 12, 10, 0.55));
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Sound toggle button */
+        .sound-btn {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            z-index: 20;
+            background: rgba(255, 250, 245, 0.9);
+            color: #4a2c2a;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(8px);
+            transition: transform 0.2s ease;
+        }
+
+        .sound-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* Floating Cute Hearts */
+        .floating-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -10%;
+            font-size: 20px;
+            opacity: 0.75;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0.85; }
+            100% { transform: translateY(-110vh) scale(1.3) rotate(20deg); opacity: 0; }
+        }
+
+        /* Card Container */
+        .card-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 410px;
+        }
+
+        .card {
+            background: rgba(255, 250, 246, 0.93);
+            backdrop-filter: blur(14px);
+            padding: 34px 26px;
+            border-radius: 28px;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            text-align: center;
+            animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.88) translateY(18px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #e2d5d0;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 24px;
+            border-radius: 10px;
+            background: #e2556b;
+        }
+
+        .emoji {
+            font-size: 62px;
+            margin-bottom: 14px;
+            display: inline-block;
+            animation: wiggle 2.6s infinite;
+        }
+
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-7deg); }
+            75% { transform: rotate(7deg); }
+        }
+
+        h2 {
+            color: #2b1e1c;
+            font-size: 22px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        p {
+            color: #4f3f3c;
+            font-size: 15px;
+            line-height: 1.65;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 14.5px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, #e2556b, #f2846b);
+            color: #fff;
+            box-shadow: 0 7px 20px rgba(226, 85, 107, 0.35);
+        }
+
+        .primary-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .secondary-btn {
+            background: #f1e6e2;
+            color: #4b3835;
+        }
+
+        .secondary-btn:hover {
+            background: #e7d7d1;
+        }
+
+        .coupon {
+            background: #fff3f0;
+            border: 2px dashed #e2556b;
+            padding: 13px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            color: #b8374c;
+            font-weight: 700;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+
+        .hug-banner {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 14px;
+            background: #eefaf2;
+            color: #236b43;
+            font-weight: 700;
+            font-size: 14px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-photo"></div>
+    <div class="bg-overlay"></div>
+
+    <button class="sound-btn" id="soundBtn" onclick="toggleSound()">🎵 Soft Tune: Off</button>
+
+    <div class="floating-hearts" id="heartsContainer"></div>
+
+    <div class="card-wrapper">
+        <div class="card" id="cardBox">
+            <div class="step-dots" id="dotsContainer"></div>
+            <div class="emoji" id="cardEmoji">🥺👉👈</div>
+            <h2 id="cardTitle">Oye Meri Jaan...</h2>
+            <p id="cardText">Pata hai tumhara mood off hai, par ek minute apne is buddhu ki baat sun lo please?</p>
+            <div id="extraContent"></div>
+            <div class="btn-container" id="btnContainer"></div>
+            <div class="hug-banner" id="hugBanner">🤗💖 Pakka wala tight hug bhej diya! Ab thoda muskurana banta hai.</div>
+        </div>
+    </div>
+
+    <script>
+        const cards = [
+            {
+                emoji: "🥺👉👈",
+                title: "Oye Meri Jaan...",
+                text: "Pata hai tumhara mood off hai, par tumhare bina na mujhse masti hoti hai aur na hi chain milta hai. Ek chota sa card deck banaya hai tumhare liye...",
+                btnText: "Aage Dekho 👀"
+            },
+            {
+                emoji: "👩‍❤️‍👨☀️",
+                title: "Humara Bachchon Wala Bond",
+                text: "Tumne mere liye kya kuch nahi kiya—ek biwi ki tarah har kadam pe saath diya, mujhe sambhala. Humari wahi masti, wahi nok-jhok meri poori duniya hai.",
+                btnText: "Next Card ➡️"
+            },
+            {
+                emoji: "😔💔",
+                title: "Dil Se Regret Hai Yaar...",
+                text: "Aaj maine gusse mein jo kiya, uska mujhe sach mein bahut zyada afsos hai. Tumhare dost ke saath jo hua uske baad tumhara darna jayaz tha—mujhe tumhe samajhna tha, hurt nahi karna tha.",
+                btnText: "Meri Ek Baat Aur... 🥺"
+            },
+            {
+                emoji: "🤞❤️",
+                title: "Pakka Wala Promise",
+                text: "Kaan pakad ke sorry bolta hoon! Aaj ke baad chahe kitni bhi badi ladai ho, main kabhi aapa nahi khounga. Tumhari smile aur tumhari respect mere liye sabse upar hai.",
+                btnText: "Ab Maan Bhi Jao 💕"
+            },
+            {
+                emoji: "🥰🍫🎉",
+                title: "Yayyy! Love You So Much!",
+                text: "Ab jaldi se ek cute si smile de do aur apna gussa thook do! Tumhare liye yeh special pass hai:",
+                extra: `<div class="coupon">🎟️ UNLIMITED HUGS + CHOCOLATE + CHAI/ICECREAM DATE PASS 🍫🍦</div>`,
+                isFinal: true
+            }
+        ];
+
+        let currentIndex = 0;
+        let soundEnabled = false;
+        let audioCtx = null;
+        let melodyInterval = null;
+
+        function playChime(freq = 523.25, duration = 0.25) {
+            if (!soundEnabled) return;
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + duration);
+        }
+
+        function startSoftMelody() {
+            const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
+            let step = 0;
+            playChime(notes[step % notes.length], 0.4);
+            melodyInterval = setInterval(() => {
+                step++;
+                playChime(notes[step % notes.length], 0.4);
+            }, 900);
+        }
+
+        function stopSoftMelody() {
+            clearInterval(melodyInterval);
+            melodyInterval = null;
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('soundBtn');
+            if (soundEnabled) {
+                btn.innerText = '🎵 Soft Tune: On';
+                startSoftMelody();
+            } else {
+                btn.innerText = '🎵 Soft Tune: Off';
+                stopSoftMelody();
+            }
+        }
+
+        function renderDots() {
+            const dotsContainer = document.getElementById('dotsContainer');
+            dotsContainer.innerHTML = '';
+            cards.forEach((_, idx) => {
+                const dot = document.createElement('div');
+                dot.className = 'dot' + (idx === currentIndex ? ' active' : '');
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function renderCard() {
+            const cardBox = document.getElementById('cardBox');
+            const data = cards[currentIndex];
+
+            cardBox.style.animation = 'none';
+            cardBox.offsetHeight;
+            cardBox.style.animation = 'popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+
+            document.getElementById('cardEmoji').innerText = data.emoji;
+            document.getElementById('cardTitle').innerText = data.title;
+            document.getElementById('cardText').innerText = data.text;
+            document.getElementById('extraContent').innerHTML = data.extra || '';
+
+            const btnContainer = document.getElementById('btnContainer');
+            if (data.isFinal) {
+                btnContainer.innerHTML = `
+                    <button class="primary-btn" onclick="sendHug()">Hug Bhejo 🤗❤️</button>
+                    <button class="secondary-btn" onclick="restartDeck()">Phir Se Dekho 🔄</button>
+                `;
+                celebrate();
+            } else {
+                const prevBtn = currentIndex > 0
+                    ? `<button class="secondary-btn" onclick="prevCard()">⬅️ Peeche</button>`
+                    : '';
+                btnContainer.innerHTML = `
+                    ${prevBtn}
+                    <button class="primary-btn" onclick="nextCard()">${data.btnText}</button>
+                `;
+            }
+
+            renderDots();
+        }
+
+        function nextCard() {
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+                playChime(659.25, 0.18);
+                renderCard();
+            }
+        }
+
+        function prevCard() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                playChime(523.25, 0.18);
+                renderCard();
+            }
+        }
+
+        function restartDeck() {
+            currentIndex = 0;
+            document.getElementById('hugBanner').style.display = 'none';
+            renderCard();
+        }
+
+        function sendHug() {
+            document.getElementById('hugBanner').style.display = 'block';
+            playChime(783.99, 0.3);
+            celebrate();
+        }
+
+        function celebrate() {
+            for (let i = 0; i < 24; i++) {
+                setTimeout(createHeart, i * 95);
+            }
+        }
+
+        function createHeart() {
+            const container = document.getElementById('heartsContainer');
+            const heart = document.createElement('div');
+            const emojis = ['❤️', '💖', '✨', '🌸', '🥰', '🍫'];
+            heart.className = 'heart';
+            heart.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            container.appendChild(heart);
+
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        setInterval(createHeart, 850);
+        renderCard();
+    </script>
+</body>
+</html>
