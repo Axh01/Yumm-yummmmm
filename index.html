@@ -143,8 +143,8 @@
     }
 
     .bear-stage {
-      width: 240px;
-      height: 185px;
+      width: 245px;
+      height: 190px;
       margin: 0 auto 10px;
       display: flex;
       justify-content: center;
@@ -152,60 +152,70 @@
     }
 
     .bear-svg {
-      width: 235px;
-      height: 180px;
+      width: 240px;
+      height: 185px;
       overflow: visible;
-      filter: drop-shadow(0 10px 14px rgba(74, 38, 25, 0.22));
+      filter: drop-shadow(0 10px 14px rgba(36, 20, 15, 0.24));
     }
 
     .anim-chill {
-      transform-origin: 120px 120px;
-      animation: chillBounce 2.2s ease-in-out infinite;
+      transform-origin: 120px 115px;
+      animation: chillSway 2.3s ease-in-out infinite;
     }
 
     .anim-fight-left {
-      transform-origin: 70px 115px;
-      animation: jabLeft 0.9s ease-in-out infinite;
+      transform-origin: 68px 115px;
+      animation: jabLeft 0.85s ease-in-out infinite;
     }
 
     .anim-fight-right {
-      transform-origin: 170px 115px;
-      animation: jabRight 0.9s ease-in-out infinite;
+      transform-origin: 172px 115px;
+      animation: jabRight 0.85s ease-in-out infinite;
     }
 
     .anim-hug {
       transform-origin: 120px 115px;
-      animation: hugSqueeze 1.4s ease-in-out infinite;
+      animation: hugPulse 1.35s ease-in-out infinite;
     }
 
     .anim-kiss {
       transform-origin: 120px 110px;
-      animation: kissFloat 1.6s ease-in-out infinite;
+      animation: kissBounce 1.5s ease-in-out infinite;
     }
 
-    @keyframes chillBounce {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(2deg); }
+    .anim-treat {
+      transform-origin: 120px 115px;
+      animation: treatHop 1.8s ease-in-out infinite;
+    }
+
+    @keyframes chillSway {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-6px) rotate(2.5deg); }
     }
 
     @keyframes jabLeft {
       0%, 100% { transform: translateX(0) rotate(0deg); }
-      50% { transform: translateX(12px) rotate(-10deg); }
+      50% { transform: translateX(14px) rotate(-11deg); }
     }
 
     @keyframes jabRight {
       0%, 100% { transform: translateX(0) rotate(0deg); }
-      50% { transform: translateX(-12px) rotate(10deg); }
+      50% { transform: translateX(-14px) rotate(11deg); }
     }
 
-    @keyframes hugSqueeze {
+    @keyframes hugPulse {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
+      50% { transform: scale(1.08); }
     }
 
-    @keyframes kissFloat {
+    @keyframes kissBounce {
       0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-7px) scale(1.04); }
+      50% { transform: translateY(-8px) scale(1.05); }
+    }
+
+    @keyframes treatHop {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-2deg); }
     }
 
     h1 {
@@ -330,261 +340,314 @@
     const WHATSAPP_NUMBER = "919302641817";
 
     const WHATSAPP_MESSAGE =
-      "Haan main maan chuki hoon! Ab tumhari saari masti aur treats wapas unlock ho chuki hain!";
+      "Okay fine, I forgive you! Now bring my chocolates, ice cream, chai, and tight hug! ❤️🍫";
 
     const slides = [
       {
-        tag: "Slide 1 • Chill Mode",
-        bear: "chill",
+        tag: "Slide 1 • Teal Cool Chill Bear",
+        bear: "chillTeal",
         title: "Hey Cutie, Stop Frowning For One Min!",
-        text: "This big chill bear is just hanging out waiting for your smile. Even when we act like two kids and chill together, you're still my favorite person.",
+        text: "This cool teal chill bear is just vibing in shades waiting for your smile. Even when we act like two kids and chill together, you're still my favorite person.",
         yesText: "Okay, Go On",
         hasNo: true
       },
       {
-        tag: "Slide 2 • Kiddo Bond & Fight",
-        bear: "fight",
-        title: "Us Fighting Like Two Tiny Bears",
-        text: "Look at these two goofy bears boxing—that's our silly kiddo side when we get dramatic over small things before chilling right back.",
+        tag: "Slide 2 • Crimson & Amber Fight Bears",
+        bear: "fightDual",
+        title: "Us Fighting Like Two Goofy Bears",
+        text: "One red-berry bear and one warm amber bear going at it playfully—that's our silly kiddo side before we chill right back.",
         yesText: "Haha True, Next",
         hasNo: true
       },
       {
-        tag: "Slide 3 • Real Talk",
-        bear: "sorry",
+        tag: "Slide 3 • Caramel Sorry Bear",
+        bear: "sorryCaramel",
         title: "I Know Why You Got Scared",
         text: "After what happened with your friend, your fear and stress made complete sense. I should have held you close and calmed you down instead of arguing.",
         yesText: "Keep Going",
         hasNo: false
       },
       {
-        tag: "Slide 4 • Honest Regret",
-        bear: "sorry",
+        tag: "Slide 4 • Deep Cocoa Regret Bear",
+        bear: "sorryCocoa",
         title: "I'm Truly Sorry For Losing Control",
         text: "Raising my hand in anger was a huge mistake and I felt terrible the very second it happened. You have done so much for me—you deserved patience, never hurt.",
         yesText: "I'm Listening",
         hasNo: false
       },
       {
-        tag: "Slide 5 • Big Bear Hug",
-        bear: "hug",
-        title: "A Giant Bear Hug For You",
+        tag: "Slide 5 • Honey Hug Bear",
+        bear: "hugHoney",
+        title: "A Giant Honey Bear Hug For You",
         text: "No matter how heated things ever get, I will never lose my temper like that again. Your respect, safety, and peace always come first.",
         yesText: "Hug Felt, Next",
         hasNo: true
       },
       {
-        tag: "Slide 6 • Chocolate Treat",
-        bear: "treat",
+        tag: "Slide 6 • Fudge Chocolate Bear",
+        bear: "treatChoco",
         title: "If You Forgive Me: Unlimited Chocolates",
-        text: "This big bear brought your favorite chocolates—whenever you want sweet treats, consider them already on the way.",
+        text: "This fudge-brown bear brought a big chocolate bar—whenever you crave sweet treats, consider them already on the way.",
         perk: "Deal #1 Unlocked: Unlimited Favorite Chocolates",
         yesText: "Hmm... Tell Me More",
         hasNo: true
       },
       {
-        tag: "Slide 7 • Chill Date",
-        bear: "chill",
+        tag: "Slide 7 • Mint Chill Ice Cream Bear",
+        bear: "treatIceCream",
         title: "Deal #2: Ice Cream & Chill Hangout",
-        text: "A relaxed ice cream or cold coffee hangout where we just laugh, act like kids, and forget all the stress.",
+        text: "A minty-sweet ice cream treat and chill hangout where we laugh, act like kids, and leave all stress behind.",
         perk: "Deal #2 Unlocked: Ice Cream / Coffee Date Pass",
         yesText: "Sounds Good, Next",
         hasNo: true
       },
       {
-        tag: "Slide 8 • Snacks & Chai",
-        bear: "treat",
-        title: "Deal #3: Moody Snacks & Chai",
-        text: "Whatever snack or chai you crave when your mood dips, I've got you covered with full masti and zero excuses.",
+        tag: "Slide 8 • Masala Chai Golden Bear",
+        bear: "treatChai",
+        title: "Deal #3: Moody Snacks & Hot Chai",
+        text: "Whenever your mood dips, this golden bear has hot chai and your favorite snacks lined up with full masti.",
         perk: "Deal #3 Unlocked: VIP Moody Snack & Chai Pass",
         yesText: "Okay Next Slide",
         hasNo: true
       },
       {
-        tag: "Slide 9 • Kissy & Love Mode",
-        bear: "kiss",
-        title: "Deal #4: Extra Kisses & Care",
-        text: "This kissy bear is sending extra love your way—because making you smile is my favorite job in the world.",
+        tag: "Slide 9 • Rose Pink Kissy Bear",
+        bear: "kissRose",
+        title: "Deal #4: Extra Kisses & Love",
+        text: "This rose-pink kissy bear is blowing floating hearts your way—making you smile is my favorite thing ever.",
         perk: "Deal #4 Unlocked: Extra Kisses & Care",
         yesText: "Almost There...",
         hasNo: true
       },
       {
-        tag: "Slide 10 • Zero Drama Rule",
-        bear: "hug",
+        tag: "Slide 10 • Lavender Calm Peace Bear",
+        bear: "hugLavender",
         title: "Deal #5: Zero-Argument Peace Mode",
-        text: "Next time you're upset or scared, I won't argue back—I'll listen, hug you tight, and bring treats instead.",
+        text: "Next time you're upset or scared, I won't argue back—I'll listen calmly, hug you tight, and bring treats instead.",
         perk: "Deal #5 Unlocked: Full-Time Peace & Patience",
         yesText: "Next Slide",
         hasNo: true
       },
       {
-        tag: "Slide 11 • Final Check",
-        bear: "kiss",
+        tag: "Slide 11 • Coral Happy Smile Bear",
+        bear: "kissCoral",
         title: "So... Are We Good Again?",
-        text: "You've seen the bears, the sorry, and all the treats. Ready to drop the angry face and smile for me?",
+        text: "You've seen all the different bears, the sorry, and the treats. Ready to drop the angry face and smile for me?",
         yesText: "Yes, I'm Good Now!",
         hasNo: true
       },
       {
-        tag: "Slide 12 • Official Make-Up",
-        bear: "hug",
+        tag: "Slide 12 • Celebration Bear Squad",
+        bear: "hugCelebration",
         title: "Yayyy! Send Me That Text!",
         text: "Tap the green button below to open WhatsApp with your message ready so we can start fresh right now!",
-        perk: "Official Peace Activated: Masti, Chocolates & Hugs Unlocked!",
+        perk: "Official Peace Activated: Masti, Chocolates, Ice Cream, Chai & Hugs Unlocked!",
         isFinal: true
       }
     ];
 
     function getBearSvg(type) {
-      if (type === "fight") {
+      if (type === "fightDual") {
         return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
           '<g class="anim-fight-left">' +
-            '<circle cx="48" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="88" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="68" cy="70" r="30" fill="#9c6242" />' +
-            '<circle cx="68" cy="118" r="28" fill="#9c6242" />' +
+            '<circle cx="48" cy="48" r="18" fill="#a82840" />' +
+            '<circle cx="88" cy="48" r="18" fill="#a82840" />' +
+            '<circle cx="68" cy="70" r="30" fill="#d9485f" />' +
+            '<circle cx="68" cy="118" r="28" fill="#d9485f" />' +
             '<path d="M52 61 L64 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
             '<path d="M84 61 L72 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
             '<circle cx="58" cy="68" r="4" fill="#241512" />' +
             '<circle cx="78" cy="68" r="4" fill="#241512" />' +
-            '<ellipse cx="68" cy="78" rx="11" ry="8" fill="#ebd0be" />' +
+            '<ellipse cx="68" cy="78" rx="11" ry="8" fill="#ffd6de" />' +
             '<circle cx="68" cy="76" r="4" fill="#3a221c" />' +
             '<path d="M62 84 Q68 80 74 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />' +
-            '<circle cx="104" cy="106" r="15" fill="#e54b67" stroke="#b52d47" stroke-width="2.5" />' +
+            '<circle cx="104" cy="106" r="15" fill="#ffd166" stroke="#c99618" stroke-width="2.5" />' +
           '</g>' +
           '<g class="anim-fight-right">' +
-            '<circle cx="152" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="192" cy="48" r="18" fill="#8d5537" />' +
-            '<circle cx="172" cy="70" r="30" fill="#b37756" />' +
-            '<circle cx="172" cy="118" r="28" fill="#b37756" />' +
+            '<circle cx="152" cy="48" r="18" fill="#bd5932" />' +
+            '<circle cx="192" cy="48" r="18" fill="#bd5932" />' +
+            '<circle cx="172" cy="70" r="30" fill="#f07b52" />' +
+            '<circle cx="172" cy="118" r="28" fill="#f07b52" />' +
             '<path d="M156 61 L168 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
             '<path d="M188 61 L176 66" stroke="#241512" stroke-width="3" stroke-linecap="round" />' +
             '<circle cx="162" cy="68" r="4" fill="#241512" />' +
             '<circle cx="182" cy="68" r="4" fill="#241512" />' +
-            '<ellipse cx="172" cy="78" rx="11" ry="8" fill="#f3dad0" />' +
+            '<ellipse cx="172" cy="78" rx="11" ry="8" fill="#ffe4d6" />' +
             '<circle cx="172" cy="76" r="4" fill="#3a221c" />' +
             '<path d="M166 84 Q172 80 178 84" stroke="#3a221c" stroke-width="2.5" fill="none" stroke-linecap="round" />' +
-            '<circle cx="136" cy="106" r="15" fill="#f27c63" stroke="#c4533b" stroke-width="2.5" />' +
+            '<circle cx="136" cy="106" r="15" fill="#4ea8de" stroke="#256d99" stroke-width="2.5" />' +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "kiss") {
+      if (type === "kissRose" || type === "kissCoral") {
+        const mainColor = type === "kissRose" ? "#e05a78" : "#eb5e4b";
+        const earColor = type === "kissRose" ? "#b83b58" : "#c44131";
+        const bellyColor = type === "kissRose" ? "#ffd6e0" : "#ffd8cf";
+        const heartColor = type === "kissRose" ? "#ff2a6d" : "#e63946";
         return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
           '<g class="anim-kiss">' +
-            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
-            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-            '<circle cx="92" cy="80" r="8" fill="#ff758f" opacity="0.75" />' +
-            '<circle cx="148" cy="80" r="8" fill="#ff758f" opacity="0.75" />' +
+            '<circle cx="82" cy="44" r="23" fill="' + earColor + '" />' +
+            '<circle cx="158" cy="44" r="23" fill="' + earColor + '" />' +
+            '<ellipse cx="96" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="144" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="120" cy="122" rx="41" ry="34" fill="' + mainColor + '" />' +
+            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="' + bellyColor + '" />' +
+            '<circle cx="120" cy="72" r="39" fill="' + mainColor + '" />' +
+            '<circle cx="92" cy="80" r="8" fill="#ff8fab" opacity="0.85" />' +
+            '<circle cx="148" cy="80" r="8" fill="#ff8fab" opacity="0.85" />' +
             '<path d="M100 68 Q106 62 112 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />' +
             '<path d="M128 68 Q134 62 140 68" stroke="#241512" stroke-width="3" fill="none" stroke-linecap="round" />' +
-            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
+            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#fff0f3" />' +
             '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
-            '<circle cx="120" cy="86" r="4.2" fill="#e54b67" />' +
-            '<path d="M172 48 C164 42, 161 35, 167 31 C170 29, 172 32, 172 33 C172 32, 174 29, 177 31 C183 35, 180 42, 172 48 Z" fill="#e54b67" />' +
-            '<path d="M62 38 C56 34, 54 29, 58 26 C60 25, 62 27, 62 28 C62 27, 64 25, 66 26 C70 29, 68 34, 62 38 Z" fill="#ff758f" />' +
+            '<circle cx="120" cy="86" r="4.5" fill="' + heartColor + '" />' +
+            '<path d="M174 48 C166 42, 163 35, 169 31 C172 29, 174 32, 174 33 C174 32, 176 29, 179 31 C185 35, 182 42, 174 48 Z" fill="' + heartColor + '" />' +
+            '<path d="M60 38 C54 34, 52 29, 56 26 C58 25, 60 27, 60 28 C60 27, 62 25, 64 26 C68 29, 66 34, 60 38 Z" fill="#ff758f" />' +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "hug") {
+      if (type === "hugHoney" || type === "hugLavender" || type === "hugCelebration") {
+        let mainColor = "#d69658";
+        let earColor = "#ad723b";
+        let bellyColor = "#f7dec0";
+        let heartColor = "#e54b67";
+
+        if (type === "hugLavender") {
+          mainColor = "#8a79af";
+          earColor = "#68588c";
+          bellyColor = "#ebe4fa";
+          heartColor = "#ff4d8d";
+        } else if (type === "hugCelebration") {
+          mainColor = "#f4a261";
+          earColor = "#c97a3d";
+          bellyColor = "#fff1dc";
+          heartColor = "#e63946";
+        }
+
         return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
           '<g class="anim-hug">' +
-            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="122" rx="42" ry="35" fill="#9c6242" />' +
-            '<ellipse cx="120" cy="124" rx="25" ry="22" fill="#e6b79c" />' +
-            '<ellipse cx="72" cy="112" rx="22" ry="12" transform="rotate(-18 72 112)" fill="#9c6242" />' +
-            '<ellipse cx="168" cy="112" rx="22" ry="12" transform="rotate(18 168 112)" fill="#9c6242" />' +
-            '<circle cx="56" cy="118" r="10" fill="#d9a182" />' +
-            '<circle cx="184" cy="118" r="10" fill="#d9a182" />' +
-            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-            '<circle cx="92" cy="80" r="8" fill="#f39aa8" opacity="0.7" />' +
-            '<circle cx="148" cy="80" r="8" fill="#f39aa8" opacity="0.7" />' +
+            '<circle cx="82" cy="44" r="23" fill="' + earColor + '" />' +
+            '<circle cx="158" cy="44" r="23" fill="' + earColor + '" />' +
+            '<ellipse cx="96" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="144" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="120" cy="122" rx="43" ry="35" fill="' + mainColor + '" />' +
+            '<ellipse cx="120" cy="124" rx="25" ry="22" fill="' + bellyColor + '" />' +
+            '<ellipse cx="70" cy="112" rx="23" ry="12" transform="rotate(-18 70 112)" fill="' + mainColor + '" />' +
+            '<ellipse cx="170" cy="112" rx="23" ry="12" transform="rotate(18 170 112)" fill="' + mainColor + '" />' +
+            '<circle cx="54" cy="118" r="10" fill="' + bellyColor + '" />' +
+            '<circle cx="186" cy="118" r="10" fill="' + bellyColor + '" />' +
+            '<circle cx="120" cy="72" r="39" fill="' + mainColor + '" />' +
+            '<circle cx="92" cy="80" r="8" fill="#ff9ebb" opacity="0.75" />' +
+            '<circle cx="148" cy="80" r="8" fill="#ff9ebb" opacity="0.75" />' +
             '<circle cx="106" cy="68" r="5" fill="#241512" />' +
             '<circle cx="134" cy="68" r="5" fill="#241512" />' +
-            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
+            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="' + bellyColor + '" />' +
             '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
             '<path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-            '<path d="M120 136 C107 127, 103 115, 112 109 C116 106, 120 111, 120 113 C120 111, 124 106, 128 109 C137 115, 133 127, 120 136 Z" fill="#e54b67" />' +
+            '<path d="M120 136 C107 127, 103 115, 112 109 C116 106, 120 111, 120 113 C120 111, 124 106, 128 109 C137 115, 133 127, 120 136 Z" fill="' + heartColor + '" />' +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "treat") {
+      if (type === "treatChoco" || type === "treatIceCream" || type === "treatChai") {
+        let mainColor = "#6f422b";
+        let earColor = "#4d2c1c";
+        let bellyColor = "#e8c3a5";
+
+        if (type === "treatIceCream") {
+          mainColor = "#52b788";
+          earColor = "#358560";
+          bellyColor = "#d8f3dc";
+        } else if (type === "treatChai") {
+          mainColor = "#e09f3e";
+          earColor = "#b57822";
+          bellyColor = "#fff3b0";
+        }
+
+        let propSvg = '<rect x="98" y="106" width="44" height="32" rx="6" fill="#3b1d12" stroke="#f4a261" stroke-width="2.2" />' +
+          '<line x1="120" y1="106" x2="120" y2="138" stroke="#f4a261" stroke-width="1.8" />' +
+          '<line x1="98" y1="122" x2="142" y2="122" stroke="#f4a261" stroke-width="1.8" />';
+
+        if (type === "treatIceCream") {
+          propSvg = '<polygon points="108,122 132,122 120,148" fill="#d4a373" stroke="#8b5e34" stroke-width="2" />' +
+            '<circle cx="114" cy="116" r="10" fill="#ff758f" />' +
+            '<circle cx="126" cy="116" r="10" fill="#ffe66d" />' +
+            '<circle cx="120" cy="107" r="10" fill="#ffcad4" />';
+        } else if (type === "treatChai") {
+          propSvg = '<rect x="102" y="110" width="34" height="26" rx="6" fill="#ffffff" stroke="#b57822" stroke-width="2.2" />' +
+            '<path d="M136 115 Q145 115 145 123 Q145 130 136 130" stroke="#b57822" stroke-width="2.5" fill="none" />' +
+            '<path d="M111 103 Q114 98 111 94" stroke="#e07a5f" stroke-width="2" fill="none" stroke-linecap="round" />' +
+            '<path d="M123 103 Q126 98 123 94" stroke="#e07a5f" stroke-width="2" fill="none" stroke-linecap="round" />';
+        }
+
         return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
-          '<g class="anim-chill">' +
-            '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-            '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
-            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-            '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-            '<circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
-            '<circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
+          '<g class="anim-treat">' +
+            '<circle cx="82" cy="44" r="23" fill="' + earColor + '" />' +
+            '<circle cx="158" cy="44" r="23" fill="' + earColor + '" />' +
+            '<ellipse cx="96" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="144" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="120" cy="122" rx="41" ry="34" fill="' + mainColor + '" />' +
+            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="' + bellyColor + '" />' +
+            '<circle cx="120" cy="72" r="39" fill="' + mainColor + '" />' +
+            '<circle cx="92" cy="80" r="7.5" fill="#ff9ebb" opacity="0.75" />' +
+            '<circle cx="148" cy="80" r="7.5" fill="#ff9ebb" opacity="0.75" />' +
             '<circle cx="106" cy="68" r="5" fill="#241512" />' +
             '<circle cx="134" cy="68" r="5" fill="#241512" />' +
-            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
+            '<ellipse cx="120" cy="80" rx="15" ry="11" fill="' + bellyColor + '" />' +
             '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
             '<path d="M112 84 Q120 92 128 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-            '<rect x="98" y="106" width="44" height="32" rx="6" fill="#5c321e" stroke="#3a1d10" stroke-width="2.5" />' +
-            '<line x1="120" y1="106" x2="120" y2="138" stroke="#3a1d10" stroke-width="2" />' +
-            '<line x1="98" y1="122" x2="142" y2="122" stroke="#3a1d10" stroke-width="2" />' +
+            propSvg +
           '</g>' +
         '</svg>';
       }
 
-      if (type === "sorry") {
+      if (type === "sorryCaramel" || type === "sorryCocoa") {
+        const mainColor = type === "sorryCaramel" ? "#c67d47" : "#5c3a2e";
+        const earColor = type === "sorryCaramel" ? "#9c5c2d" : "#3d241b";
+        const bellyColor = type === "sorryCaramel" ? "#f5d7b8" : "#dfc2b0";
         return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
           '<g class="anim-chill">' +
-            '<circle cx="84" cy="46" r="22" fill="#8d5537" />' +
-            '<circle cx="156" cy="46" r="22" fill="#8d5537" />' +
-            '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#7d482c" />' +
-            '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#7d482c" />' +
-            '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#8d5537" />' +
-            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-            '<circle cx="120" cy="74" r="39" fill="#9c6242" />' +
+            '<circle cx="82" cy="46" r="23" fill="' + earColor + '" />' +
+            '<circle cx="158" cy="46" r="23" fill="' + earColor + '" />' +
+            '<ellipse cx="96" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="144" cy="154" rx="21" ry="13" fill="' + earColor + '" />' +
+            '<ellipse cx="120" cy="122" rx="41" ry="34" fill="' + mainColor + '" />' +
+            '<ellipse cx="120" cy="124" rx="24" ry="21" fill="' + bellyColor + '" />' +
+            '<circle cx="120" cy="74" r="39" fill="' + mainColor + '" />' +
             '<path d="M98 62 L112 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />' +
             '<path d="M142 62 L128 58" stroke="#241512" stroke-width="2.8" stroke-linecap="round" />' +
             '<circle cx="106" cy="69" r="5" fill="#241512" />' +
             '<circle cx="134" cy="69" r="5" fill="#241512" />' +
-            '<ellipse cx="120" cy="81" rx="15" ry="11" fill="#ebd0be" />' +
+            '<ellipse cx="120" cy="81" rx="15" ry="11" fill="' + bellyColor + '" />' +
             '<circle cx="120" cy="77" r="5.5" fill="#3a221c" />' +
             '<path d="M113 88 Q120 83 127 88" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-            '<ellipse cx="109" cy="116" rx="10" ry="14" transform="rotate(-15 109 116)" fill="#d9a182" />' +
-            '<ellipse cx="131" cy="116" rx="10" ry="14" transform="rotate(15 131 116)" fill="#d9a182" />' +
+            '<ellipse cx="109" cy="116" rx="10" ry="14" transform="rotate(-15 109 116)" fill="' + bellyColor + '" />' +
+            '<ellipse cx="131" cy="116" rx="10" ry="14" transform="rotate(15 131 116)" fill="' + bellyColor + '" />' +
           '</g>' +
         '</svg>';
       }
 
+      // Default: chillTeal
       return '<svg class="bear-svg" viewBox="0 0 240 185" aria-hidden="true">' +
         '<g class="anim-chill">' +
-          '<circle cx="84" cy="44" r="22" fill="#9c6242" />' +
-          '<circle cx="156" cy="44" r="22" fill="#9c6242" />' +
-          '<ellipse cx="96" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-          '<ellipse cx="144" cy="154" rx="20" ry="13" fill="#8d5537" />' +
-          '<ellipse cx="120" cy="122" rx="40" ry="34" fill="#9c6242" />' +
-          '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#e6b79c" />' +
-          '<circle cx="120" cy="72" r="39" fill="#ab6e4d" />' +
-          '<circle cx="92" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
-          '<circle cx="148" cy="80" r="7.5" fill="#f39aa8" opacity="0.7" />' +
+          '<circle cx="82" cy="44" r="23" fill="#285361" />' +
+          '<circle cx="158" cy="44" r="23" fill="#285361" />' +
+          '<ellipse cx="96" cy="154" rx="21" ry="13" fill="#285361" />' +
+          '<ellipse cx="144" cy="154" rx="21" ry="13" fill="#285361" />' +
+          '<ellipse cx="120" cy="122" rx="41" ry="34" fill="#3b7a8c" />' +
+          '<ellipse cx="120" cy="124" rx="24" ry="21" fill="#d8f3f8" />' +
+          '<circle cx="120" cy="72" r="39" fill="#3b7a8c" />' +
+          '<circle cx="92" cy="80" r="7.5" fill="#ff9ebb" opacity="0.75" />' +
+          '<circle cx="148" cy="80" r="7.5" fill="#ff9ebb" opacity="0.75" />' +
           '<circle cx="106" cy="68" r="5" fill="#241512" />' +
           '<circle cx="134" cy="68" r="5" fill="#241512" />' +
-          '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#ebd0be" />' +
-          '<circle cx="120" cy="76" r="5.5" fill="#3a221c" />' +
-          '<path d="M111 84 Q120 93 129 84" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
-          '<rect x="93" y="62" width="22" height="12" rx="4" fill="#241512" />' +
-          '<rect x="125" y="62" width="22" height="12" rx="4" fill="#241512" />' +
-          '<line x1="115" y1="67" x2="125" y2="67" stroke="#241512" stroke-width="3" />' +
+          '<ellipse cx="120" cy="80" rx="15" ry="11" fill="#e9f8fb" />' +
+          '<circle cx="120" cy="76" r="5.5" fill="#241512" />' +
+          '<path d="M111 84 Q120 93 129 84" stroke="#241512" stroke-width="2.8" fill="none" stroke-linecap="round" />' +
+          '<rect x="92" y="61" width="23" height="13" rx="4" fill="#1d2d35" stroke="#ffd166" stroke-width="2" />' +
+          '<rect x="125" y="61" width="23" height="13" rx="4" fill="#1d2d35" stroke="#ffd166" stroke-width="2" />' +
+          '<line x1="115" y1="67" x2="125" y2="67" stroke="#ffd166" stroke-width="2.5" />' +
         '</g>' +
       '</svg>';
     }
