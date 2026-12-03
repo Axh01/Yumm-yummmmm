@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Cutest Partner ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #2c1e1b;
+      background: #241815;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 18px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background Photo + Soft Overlay */
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background-image: url('IMG-20260912-WA0017.jpg');
+      background-size: cover;
+      background-position: center;
+      filter: blur(4px) brightness(0.56) saturate(1.12);
+      transform: scale(1.05);
+      z-index: 1;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(255, 182, 150, 0.14), rgba(18, 11, 9, 0.62));
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Top Controls */
+    .top-bar {
+      position: fixed;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .pill-btn {
+      pointer-events: auto;
+      background: rgba(255, 251, 247, 0.92);
+      color: #3a231e;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      transform: scale(1.04);
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 251, 248, 0.95);
+      backdrop-filter: blur(14px);
+      border-radius: 30px;
+      padding: 26px 24px 30px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      text-align: center;
+      animation: cardEnter 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .progress-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #e3d2cc;
+      transition: all 0.25s ease;
+    }
+
+    .dot.active {
+      width: 22px;
+      background: #e54b67;
+    }
+
+    .slide-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+      color: #b5445a;
+      margin-bottom: 8px;
+    }
+
+    /* Big Animated Teddy Bear */
+    .teddy-stage {
+      width: 185px;
+      height: 175px;
+      margin: 0 auto 12px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .teddy-svg {
+      width: 180px;
+      height: 170px;
+      overflow: visible;
+      filter: drop-shadow(0 10px 14px rgba(74, 38, 25, 0.2));
+    }
+
+    .teddy-body-group {
+      transform-origin: 100px 125px;
+      animation: teddyBreathe 2.4s ease-in-out infinite;
+    }
+
+    @keyframes teddyBreathe {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-5px) scale(1.02); }
+    }
+
+    .left-arm {
+      transform-origin: 62px 102px;
+      animation: waveLeft 1.5s ease-in-out infinite;
+    }
+
+    .right-arm {
+      transform-origin: 138px 102px;
+      animation: waveRight 1.5s ease-in-out infinite;
+    }
+
+    @keyframes waveLeft {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(-22deg); }
+    }
+
+    @keyframes waveRight {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(22deg); }
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      color: #291916;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #4b3935;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .perk-box {
+      background: #fff2f4;
+      border: 2px dashed #e54b67;
+      border-radius: 18px;
+      padding: 13px 14px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #a92d46;
+      line-height: 1.5;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      min-height: 50px;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 12px 24px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #e54b67, #f27c63);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(229, 75, 103, 0.35);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-back {
+      background: #efe3de;
+      color: #47332f;
+    }
+
+    .btn-no {
+      background: #e3d6d1;
+      color: #4a3531;
+      z-index: 40;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      background: linear-gradient(135deg, #1fa855, #25d366);
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-wa:hover {
+      transform: scale(1.05);
+    }
+
+    .note-small {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #7a645f;
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-photo" id="bgPhoto"></div>
+  <div class="bg-overlay"></div>
+
+  <div class="top-bar">
+    <button class="pill-btn" id="slideCounter">Slide 1 / 12</button>
+    <button class="pill-btn" id="musicBtn" onclick="toggleMusic()">🎵 Soft Music: Off</button>
+  </div>
+
+  <div class="card" id="card">
+    <div class="progress-wrap" id="progressWrap"></div>
+    <div class="slide-tag" id="slideTag">CHILLING &amp; Masti</div>
+
+    <!-- Big Animated Teddy Bear -->
+    <div class="teddy-stage">
+      <svg class="teddy-svg" viewBox="0 0 200 185" aria-hidden="true">
+        <g class="teddy-body-group">
+          <!-- Ears -->
+          <circle cx="56" cy="48" r="24" fill="#9c6343" />
+          <circle cx="56" cy="48" r="14" fill="#d9a182" />
+          <circle cx="144" cy="48" r="24" fill="#9c6343" />
+          <circle cx="144" cy="48" r="14" fill="#d9a182" />
+
+          <!-- Legs -->
+          <ellipse cx="72" cy="154" rx="22" ry="15" fill="#8d5638" />
+          <ellipse cx="72" cy="154" rx="12" ry="8" fill="#d9a182" />
+          <ellipse cx="128" cy="154" rx="22" ry="15" fill="#8d5638" />
+          <ellipse cx="128" cy="154" rx="12" ry="8" fill="#d9a182" />
+
+          <!-- Torso -->
+          <ellipse cx="100" cy="122" rx="42" ry="36" fill="#9c6343" />
+          <ellipse cx="100" cy="124" rx="26" ry="23" fill="#e6b79c" />
+
+          <!-- Holding Prop (Heart / Chocolate / Promise) -->
+          <path id="teddyProp" d="M100 135 C86 125, 81 112, 91 105 C96 102, 100 107, 100 109 C100 107, 104 102, 109 105 C119 112, 114 125, 100 135 Z" fill="#e54b67" />
+
+          <!-- Left & Right Arms -->
+          <g class="left-arm">
+            <ellipse cx="55" cy="112" rx="13" ry="23" transform="rotate(24 55 112)" fill="#9c6343" />
+            <circle cx="48" cy="128" r="11" fill="#d9a182" />
+          </g>
+          <g class="right-arm">
+            <ellipse cx="145" cy="112" rx="13" ry="23" transform="rotate(-24 145 112)" fill="#9c6343" />
+            <circle cx="152" cy="128" r="11" fill="#d9a182" />
+          </g>
+
+          <!-- Head -->
+          <circle cx="100" cy="74" r="41" fill="#a86c4b" />
+
+          <!-- Cheeks -->
+          <circle cx="71" cy="83" r="8" fill="#f39aa8" opacity="0.7" />
+          <circle cx="129" cy="83" r="8" fill="#f39aa8" opacity="0.7" />
+
+          <!-- Eyes -->
+          <circle cx="83" cy="70" r="5.5" fill="#241512" />
+          <circle cx="81" cy="68" r="2" fill="#ffffff" />
+          <circle cx="117" cy="70" r="5.5" fill="#241512" />
+          <circle cx="115" cy="68" r="2" fill="#ffffff" />
+
+          <!-- Snout & Nose -->
+          <ellipse cx="100" cy="82" rx="16" ry="12" fill="#ebd0be" />
+          <ellipse cx="100" cy="78" rx="6.5" ry="4.5" fill="#3a221c" />
+
+          <!-- Mouth (changes slightly by mood) -->
+          <path id="teddyMouth" d="M92 86 Q100 94 108 86" stroke="#3a221c" stroke-width="2.8" fill="none" stroke-linecap="round" />
+        </g>
+      </svg>
+    </div>
+
+    <h1 id="title">Hey Cutie, Listen Up!</h1>
+    <p id="message">I know you're a little upset right now, so I brought this big teddy to chill with you for a minute.</p>
+    <div id="perkSlot"></div>
+
+    <div class="btn-row" id="btnRow"></div>
+    <div class="note-small" id="hintText">Tap the buttons to move through all 12 slides</div>
+  </div>
+
+  <script>
+    // Replace YOUR_PHONE_NUMBER_HERE with your WhatsApp number including country code (e.g. 919876543210)
+    const WHATSAPP_NUMBER = "9302641817";
+
+    const slides = [
+      {
+        tag: "Slide 1 • Chill Mode",
+        title: "Hey Cutie, Stop Frowning For One Min!",
+        text: "Look at this big teddy waving at you. Even when we fight like two kids, you're still my favorite person to chill with.",
+        yesText: "Okay, Go On",
+        hasNo: true,
+        mouth: "M92 86 Q100 94 108 86"
+      },
+      {
+        tag: "Slide 2 • Kiddo Bond",
+        title: "Our Silly Kiddo Vibe",
+        text: "We act like total babies sometimes—random jokes, playful fights, and zero filter. Nobody matches my wavelength the way you do.",
+        yesText: "True That, Next",
+        hasNo: true,
+        mouth: "M91 85 Q100 95 109 85"
+      },
+      {
+        tag: "Slide 3 • Real Talk",
+        title: "I Know Why You Got Scared",
+        text: "After what happened with your friend, your fear and stress made complete sense. I should have held you close and calmed you down instead of arguing.",
+        yesText: "Keep Going",
+        hasNo: false,
+        mouth: "M93 89 Q100 84 107 89"
+      },
+      {
+        tag: "Slide 4 • Honest Regret",
+        title: "I'm Truly Sorry For Losing Control",
+        text: "Raising my hand in anger was a huge mistake and I felt terrible the very second it happened. You have done so much for me—you deserved patience, never hurt.",
+        yesText: "I'm Listening",
+        hasNo: false,
+        mouth: "M93 90 Q100 84 107 90"
+      },
+      {
+        tag: "Slide 5 • Promise",
+        title: "My Promise To You",
+        text: "No matter how heated things ever get, I will never lose my temper like that again. Your respect, safety, and peace always come first.",
+        yesText: "Promise Accepted? Next",
+        hasNo: true,
+        mouth: "M92 86 Q100 93 108 86"
+      },
+      {
+        tag: "Slide 6 • Bribe Time 🍫",
+        title: "If You Forgive Me, Deal #1:",
+        text: "I will get you your favorite chocolates whenever you want—no excuses, no complaining, full sweet delivery!",
+        perk: "🍫 Perk Unlocked: Unlimited Favorite Chocolates",
+        yesText: "Hmm... Tell Me More",
+        hasNo: true,
+        mouth: "M91 85 Q100 95 109 85"
+      },
+      {
+        tag: "Slide 7 • Chill Treat 🍦",
+        title: "Deal #2: Ice Cream & Late Night Walk",
+        text: "A chill ice cream or cold coffee date where we just laugh, talk nonsense, and forget all the stress.",
+        perk: "🍦 Perk Unlocked: Ice Cream / Coffee Date Pass",
+        yesText: "Sounds Good, Next",
+        hasNo: true,
+        mouth: "M91 85 Q100 95 109 85"
+      },
+      {
+        tag: "Slide 8 • Food & Chai ☕",
+        title: "Deal #3: Favorite Snacks & Chai",
+        text: "Whatever snack or chai you crave when you're moody, consider it already ordered by your personal delivery guy.",
+        perk: "☕ Perk Unlocked: VIP Moody Snack & Chai Pass",
+        yesText: "Okay Next Slide",
+        hasNo: true,
+        mouth: "M92 86 Q100 94 108 86"
+      },
+      {
+        tag: "Slide 9 • Hugs & Cuddles 🤗",
+        title: "Deal #4: Lifetime Tight Hugs",
+        text: "Whenever you feel low, overthinking, or mad at me, you get a tight bear hug on demand—zero questions asked.",
+        perk: "🤗 Perk Unlocked: Lifetime Bear Hug Subscription",
+        yesText: "Almost There...",
+        hasNo: true,
+        mouth: "M91 85 Q100 95 109 85"
+      },
+      {
+        tag: "Slide 10 • No Drama Rule",
+        title: "Deal #5: I Take Full Drama Responsibility",
+        text: "Next time you're upset, I won't argue back—I'll listen, make you laugh, and bring snacks instead.",
+        perk: "🛡️ Perk Unlocked: Zero-Argument Peace Mode",
+        yesText: "Next Slide",
+        hasNo: true,
+        mouth: "M92 86 Q100 94 108 86"
+      },
+      {
+        tag: "Slide 11 • Final Check",
+        title: "So... Are We Good Again?",
+        text: "You've seen the teddy, the sorry, and all the treats. Ready to drop the angry face and smile for me?",
+        yesText: "Yes, I'm Good Now! ❤️",
+        hasNo: true,
+        mouth: "M90 84 Q100 96 110 84"
+      },
+      {
+        tag: "Slide 12 • Official Make-Up",
+        title: "Yayyy! Send Me That Text!",
+        text: "Tap the green button below to send me a message straight on WhatsApp so we can start fresh right now!",
+        perk: "🎉 Official Peace Activated: Chocolates, Hugs & Good Vibes On The Way!",
+        isFinal: true,
+        mouth: "M90 84 Q100 96 110 84"
+      }
+    ];
+
+    const runawayTexts = [
+      "Nope, catch me! 😜",
+      "Too slow! 🏃‍♀️",
+      "Try again cutie!",
+      "Button ran away!",
+      "Just tap Yes! ❤️"
+    ];
+
+    let index = 0;
+    let runawayCount = 0;
+    let musicOn = false;
+    let audioCtx = null;
+    let tuneTimer = null;
+
+    function playTone(freq, dur = 0.25) {
+      if (!musicOn) return;
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    function toggleMusic() {
+      musicOn = !musicOn;
+      const btn = document.getElementById("musicBtn");
+      clearInterval(tuneTimer);
+      if (musicOn) {
+        btn.textContent = "🎵 Soft Music: On";
+        const notes = [523.25, 587.33, 659.25, 783.99, 659.25, 587.33];
+        let step = 0;
+        playTone(notes[0], 0.35);
+        tuneTimer = setInterval(() => {
+          step++;
+          playTone(notes[step % notes.length], 0.35);
+        }, 850);
+      } else {
+        btn.textContent = "🎵 Soft Music: Off";
+      }
+    }
+
+    function resetNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      if (noBtn) {
+        noBtn.style.position = "static";
+        noBtn.style.left = "";
+        noBtn.style.top = "";
+      }
+    }
+
+    function moveNoButton() {
+      const noBtn = document.getElementById("noBtn");
+      if (!noBtn) return;
+      noBtn.textContent = runawayTexts[runawayCount % runawayTexts.length];
+      runawayCount++;
+      playTone(698.46, 0.14);
+
+      const pad = 20;
+      const maxX = Math.max(pad, window.innerWidth - noBtn.offsetWidth - pad);
+      const maxY = Math.max(70, window.innerHeight - noBtn.offsetHeight - pad);
+      const x = Math.floor(pad + Math.random() * (maxX - pad));
+      const y = Math.floor(70 + Math.random() * (maxY - 70));
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    function renderDots() {
+      const wrap = document.getElementById("progressWrap");
+      wrap.innerHTML = "";
+      slides.forEach((_, i) => {
+        const d = document.createElement("div");
+        d.className = "dot" + (i === index ? " active" : "");
+        wrap.appendChild(d);
+      });
+    }
+
+    function renderSlide() {
+      resetNoButton();
+      const s = slides[index];
+      const card = document.getElementById("card");
+      card.style.animation = "none";
+      card.offsetHeight;
+      card.style.animation = "cardEnter 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.15)";
+
+      document.getElementById("slideCounter").textContent = `Slide ${index + 1} / ${slides.length}`;
+      document.getElementById("slideTag").textContent = s.tag;
+      document.getElementById("title").textContent = s.title;
+      document.getElementById("message").textContent = s.text;
+      document.getElementById("teddyMouth").setAttribute("d", s.mouth);
+      document.getElementById("perkSlot").innerHTML = s.perk
+        ? `<div class="perk-box">${s.perk}</div>`
+        : "";
+
+      const btnRow = document.getElementById("btnRow");
+      const hintText = document.getElementById("hintText");
+
+      if (s.isFinal) {
+        const waText = encodeURIComponent(
+          "Okay fine, I forgive you! Now bring my chocolates, ice cream, chai, and tight hug! ❤️🍫"
+        );
+        const waHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
+        btnRow.innerHTML = `
+          <a class="btn-wa" href="${waHref}" target="_blank" rel="noopener noreferrer">Send Message on WhatsApp 💬</a>
+          <button class="btn-back" onclick="restart()">Replay</button>
+        `;
+        hintText.textContent = "Tap the green button to open WhatsApp with your message ready";
+      } else {
+        const backBtn = index > 0
+          ? `<button class="btn-back" onclick="prevSlide()">Back</button>`
+          : "";
+        const noBtn = s.hasNo
+          ? `<button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="moveNoButton()">Not Yet 😤</button>`
+          : "";
+        btnRow.innerHTML = `
+          ${backBtn}
+          <button class="btn-yes" onclick="nextSlide()">${s.yesText}</button>
+          ${noBtn}
+        `;
+        hintText.textContent = s.hasNo
+          ? "Try catching 'Not Yet' if you can 😉"
+          : "Tap 'Next' to continue";
+      }
+
+      renderDots();
+    }
+
+    function nextSlide() {
+      if (index < slides.length - 1) {
+        index++;
+        playTone(659.25, 0.16);
+        renderSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (index > 0) {
+        index--;
+        playTone(523.25, 0.16);
+        renderSlide();
+      }
+    }
+
+    function restart() {
+      index = 0;
+      runawayCount = 0;
+      renderSlide();
+    }
+
+    // Fallback in case photo file has different casing in repo
+    const bgEl = document.getElementById("bgPhoto");
+    const testImg = new Image();
+    testImg.src = "IMG-20260912-WA0017.jpg";
+    testImg.onerror = () => {
+      bgEl.style.backgroundImage = "linear-gradient(135deg, #3b231e, #6b3b38)";
+    };
+
+    renderSlide();
+  </script>
+</body>
+</html>
